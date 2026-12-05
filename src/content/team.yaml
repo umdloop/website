@@ -1,16 +1,4 @@
 executives:
-- name: Kevin Tish
-  role: Chief Mechanical Engineer
-  major: Mechanical Engineering
-  bio: >-
-    Kevin Tish is a junior at the University of Maryland, College Park, majoring in Mechanical
-    Engineering. As Chief Mechanical Engineer of UMD Loop, he works closely with every subteam
-    to ensure strong collaboration and coordination across the organization. Kevin oversees
-    the rover’s mechanical systems and plays a key role in guiding the team through design,
-    development, fabrication, and testing. He is a strong leader who is passionate about engineering,
-    innovation, and helping the team succeed both technically and competitively.
-  linkedin: https://www.linkedin.com/in/kevin-tish/
-  photo: people/kevin-tish.jpg
 - name: John Paulenich III
   role: President
   major: Electrical Engineering
@@ -23,6 +11,18 @@ executives:
     of student-led innovation in preparation for the University Rover Challenge and beyond.
   linkedin: https://www.linkedin.com/in/john-paulenich
   photo: people/john-paulenich-iii.jpg
+- name: Kevin Tish
+  role: Chief Mechanical Engineer
+  major: Mechanical Engineering
+  bio: >-
+    Kevin Tish is a junior at the University of Maryland, College Park, majoring in Mechanical
+    Engineering. As Chief Mechanical Engineer of UMD Loop, he works closely with every subteam
+    to ensure strong collaboration and coordination across the organization. Kevin oversees
+    the rover’s mechanical systems and plays a key role in guiding the team through design,
+    development, fabrication, and testing. He is a strong leader who is passionate about engineering,
+    innovation, and helping the team succeed both technically and competitively.
+  linkedin: https://www.linkedin.com/in/kevin-tish/
+  photo: people/kevin-tish.jpg
 - name: Didi Zhang
   role: Chief Technology Engineer
   major: Electrical Engineering

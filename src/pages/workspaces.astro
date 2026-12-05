@@ -28,9 +28,9 @@ import { workspaces, image } from '../lib/content';
     display: grid; grid-template-columns: 674fr 520fr; gap: 0; padding: 76px 70px 30px; position: relative;
   }
   .space:last-of-type { margin-bottom: 26px; }
-  .pics { position: relative; padding-bottom: 260px; }
+  .pics { position: relative; }
   .pics :global(.big) { width: 100%; aspect-ratio: 674 / 486; object-fit: cover; }
-  .pics :global(.small) { position: absolute; width: 63.5%; aspect-ratio: 428 / 307; object-fit: cover; right: -18%; bottom: 0; }
+  .pics :global(.small) { position: relative; width: 63.5%; aspect-ratio: 428 / 307; object-fit: cover; margin: -25px 0 0 54.5%; }
   .text { padding: 0 0 0 16px; margin-top: -50px; }
   h2 {
     display: inline-block; background: #e8c3b9; box-shadow: 6px 6px 0 #e1b1a5;
@@ -42,15 +42,15 @@ import { workspaces, image } from '../lib/content';
   .text :global(.red:hover) { background: var(--maroon); border-color: var(--maroon); }
 
   .flip { grid-template-columns: 520fr 556fr; padding-top: 20px; }
-  .flip .pics { order: 2; padding-bottom: 290px; margin-top: 64px; }
+  .flip .pics { order: 2; margin-top: 70px; }
   .flip .pics :global(.big) { aspect-ratio: 555 / 416; }
-  .flip .pics :global(.small) { right: auto; left: -55%; width: 77%; }
+  .flip .pics :global(.small) { width: 77%; margin: -20px 0 0 -55%; }
   .flip .text { margin-top: 0; padding-left: 70px; }
 
   @media (max-width: 900px) {
     .space, .flip { grid-template-columns: 1fr; padding: 24px 20px 32px; }
     .pics, .flip .pics { order: 0; padding-bottom: 0; margin: 0; }
-    .pics :global(.small), .flip .pics :global(.small) { position: static; width: 70%; margin: -40px 0 0 auto; }
+    .pics :global(.small), .flip .pics :global(.small) { width: 70%; margin: -40px 0 0 auto; }
     .text, .flip .text { margin: 24px 0 0; padding: 0; text-align: center; }
     .text p { margin: 0 auto 20px; }
     .text :global(.button) { margin: 0; }

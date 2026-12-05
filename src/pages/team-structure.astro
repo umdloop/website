@@ -31,8 +31,16 @@ const featured = team.featured_subteams.map((slug) => subteams.find((s) => s.slu
     width: min(1140px, 100% - 40px); margin: 0 auto 64px;
   }
   .execs > :global(*) { width: 310px; }
+  /* team.yaml lists the President first, which is the order phones show.
+     On wider screens the first three swap so the President sits in the middle. */
+  @media (min-width: 751px) {
+    .execs > :global(:nth-child(1)) { order: 2; }
+    .execs > :global(:nth-child(2)) { order: 1; }
+    .execs > :global(:nth-child(3)) { order: 3; }
+    .execs > :global(:nth-child(n + 4)) { order: 4; }
+  }
   .subteams {
-    display: grid; grid-template-columns: repeat(3, 201px); justify-content: center; gap: 22px 214px;
+    display: grid; grid-template-columns: repeat(3, 201px); justify-content: center; gap: 60px 214px;
     padding-bottom: 80px;
   }
   .subteams article { display: flex; flex-direction: column; align-items: center; }

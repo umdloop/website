@@ -23,7 +23,7 @@ const { c } = Astro.props;
   </div>
   {c.awards && (
     <section class="awards">
-      <h2 class="heading-rule container">Awards</h2>
+      <h2 class="heading-rule">Awards</h2>
       <div class="award-grid">
         {c.awards.map((a) => (
           <figure>
@@ -47,7 +47,7 @@ const { c } = Astro.props;
   figure { margin: 0; width: min(495px, 100%); }
   figure :global(img) { width: 100%; aspect-ratio: 495 / 400; object-fit: cover; }
   figcaption { font-size: 14px; text-align: center; margin-top: 28px; }
-  .heading-rule { font-size: 38px; }
+  .heading-rule { font-size: 38px; margin-inline: 20px; }
   @media (max-width: 750px) {
     .body h2 { text-align: center; font-size: 24px; }
     .press { text-align: center; }
