@@ -1,0 +1,26 @@
+name: Base Station
+title: Base Station Subteam
+order: 9
+description: >-
+  The Base Station Subteam is responsible for designing, building, and maintaining the system
+  used during competition operations. The base station consists of five vertically mounted
+  monitors, two computers connected to the rover, and a radio tower, all integrated into a
+  clean and organized setup. The team works closely with rover operators to ensure reliable
+  communication, efficient system performance, and a smooth competition experience.
+members:
+- name: David Le
+  major: Computer Engineering
+  graduation: December 2026
+  linkedin: https://www.linkedin.com/in/nguyen-le-10a0a8266
+  photo: people/david-le.jpg
+  lead: true
+- name: Yash Santhosh
+  major: Computer Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/yashwanth-santhosh-kumar-80028a328
+  photo: people/yash-santhosh.jpg
+- name: Abhiraaj Nath
+  major: Electrical Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/abhiraaj-nath-8916a9387/
+  photo: people/abhiraaj-nath.jpg

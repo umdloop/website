@@ -1,0 +1,44 @@
+name: Software
+title: Software Subteam
+order: 4
+description: >-
+  The Software Subteam develops and tests all code for the rover, drone, and base station.
+  Software based on ROS2 architecture allows for manipulation and control of sensors and actuators.
+  Nav2 framework is used for autonomous navigation allowing for robust path planning and obstacle
+  avoidance. Custom firmware runs on Zephyr RTOS on STM32-based PCBs, controlling low-level
+  hardware interfaces such as motor drivers, power management, and sensor communication in
+  real time.
+cover: subteams/software.jpg
+members:
+- name: Neil Chibber
+  major: Electrical Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/adrian-cires-a85549221
+  photo: people/neil-chibber.jpg
+  lead: true
+- name: Rishav Nair
+  major: Computer Science
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/adrian-cires-a85549221
+  photo: people/rishav-nair.jpg
+  lead: true
+- name: Abdul Mohammed
+  major: Computer Science
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/aghanimohammed/
+  photo: people/abdul-mohammed.jpg
+- name: Ethan Choi
+  major: Computer Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/ethan-h-choi-/
+  photo: people/ethan-choi.jpg
+- name: Ojas Punje
+  major: Mathematics & Computer Science
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/ojaspunje/
+  photo: people/ojas-punje.jpg
+- name: Ryan George
+  major: Computer Science
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/ryanbgeorge/
+  photo: people/ryan-george.jpg

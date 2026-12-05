@@ -1,0 +1,33 @@
+name: Drone
+title: Drone Subteam
+order: 6
+description: >-
+  The Drone Subteam develops and operates a small aerial drone to support the rover during
+  competition missions. A Pixhawk flight controller, GPS-assisted flight systems, digital
+  FPV camera, and long-range radio links capture aerial images of the landscape, scout routes,
+  and provide valuable terrain information to assist rover navigation and mission planning.
+  Drone flight systems, imaging technology, and communication systems are developed to provide
+  reliable aerial performance in various environments.
+cover: subteams/drone.jpg
+members:
+- name: Kai Liang
+  major: Electrical Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/kailiang-/
+  photo: people/kai-liang.jpg
+  lead: true
+- name: Elias Kishelev
+  major: Aerospace Engineering
+  graduation: May 2027
+  linkedin: https://www.linkedin.com/in/eliaskishelev/
+  photo: people/elias-kishelev.jpg
+- name: Ethan Wong
+  major: Aerospace Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/ethaniwong/
+  photo: people/ethan-wong.jpg
+- name: Braxton Victor
+  major: Computer Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/braxton-victor-819717315/
+  photo: people/braxton-victor.jpg

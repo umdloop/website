@@ -1,0 +1,19 @@
+workspaces:
+- name: E.A. Fernandez IDEA Factory
+  description: >-
+    Built in 2022, the E.A. Fernandez IDEA Factory is the main workspace of UMD Loop. The
+    space houses the rover itself, the Arm and Science attachments, and features fume hoods,
+    a full machine shop, and storage space.
+  link: https://eng.umd.edu/facilities/idea-factory
+  images:
+  - workspaces/e-a-fernandez-idea-factory-1.jpg
+  - workspaces/e-a-fernandez-idea-factory-2.jpg
+- name: Institute for Physical Science and Technology
+  description: >-
+    The Institute for Physical Science and Technology serves as the main research facility
+    for UMD Loop. The space is currently being used to research electric and magnetic components
+    for custom-built motors for the rover.
+  link: https://ipst.umd.edu/
+  images:
+  - workspaces/institute-for-physical-science-and-technology-1.jpg
+  - workspaces/institute-for-physical-science-and-technology-2.jpg

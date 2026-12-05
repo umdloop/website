@@ -1,0 +1,51 @@
+---
+import { site } from '../lib/content';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const social = [
+  { name: 'Instagram', href: site.social.instagram, icon: 'instagram' as const },
+  { name: 'YouTube', href: site.social.youtube, icon: 'youtube' as const },
+  { name: 'LinkedIn', href: site.social.linkedin, icon: 'linkedin' as const },
+];
+---
+<footer class="site-footer">
+  <div class="columns">
+    {site.footer.columns.map((c) => (
+      <div class="col">
+        <h2>{c.title}</h2>
+        <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    ))}
+    <div class="col">
+      <h2>Social Media</h2>
+      <ul class="social">
+        {social.map((s) => (
+          <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.name}><Icon name={s.icon} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">{site.footer.copyright.replace('{year}', String(year))}</p>
+</footer>
+
+<style>
+  .site-footer { background: var(--maroon); color: var(--cream); padding: 56px 20px 24px; }
+  .columns { display: flex; justify-content: center; gap: 56px; text-align: center; }
+  h2 { color: var(--rose); font-size: 18px; font-weight: 850; margin-bottom: 8px; }
+  ul { list-style: none; padding: 0; }
+  li a { font-size: 16px; font-weight: 850; text-decoration: none; line-height: 1.25; }
+  li a:hover { color: var(--pink); }
+  .col:first-child ul { margin-top: 12px; }
+  .social { display: flex; gap: 12px; justify-content: center; }
+  .social a { display: block; width: 30px; height: 30px; }
+  .social :global(svg) { width: 100%; height: 100%; fill: currentColor; }
+  .copyright { margin-top: 56px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 400; }
+
+  @media (max-width: 640px) {
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+    .col:last-child { grid-column: 1 / -1; }
+    .social a { width: 40px; height: 40px; }
+    .copyright { margin-top: 24px; }
+  }
+</style>

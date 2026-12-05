@@ -1,0 +1,43 @@
+name: Science
+title: Science Subteam
+order: 3
+description: >-
+  The Science Subteam designs and implements the rover’s life-detection equipment and sample
+  collection and preparation mechanisms. Custom optical instruments, notably a Raman spectrometer
+  and DNA/RNA fluorometer, as well as supplemental colorimetric assays, probes, and cameras
+  analyze samples for the presence of life and evaluate the habitability of the site. Regolith
+  samples are collected and treated for in-situ analysis by custom auger mechanisms, pumps,
+  filters, and mixing capabilities.
+cover: subteams/science.jpg
+members:
+- name: Amrutha Mantha
+  major: Bioengineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/amrutha-mantha-70a677327
+  photo: people/amrutha-mantha.jpg
+  lead: true
+- name: Matthew De Castro
+  major: 'Chemistry / Minor: Astronomy'
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/matthew-de-castro-57a89a387
+  photo: people/matthew-de-castro.jpg
+- name: Amy Kwong
+  major: 'Bioengineering / Minor: Pre-Health'
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/amy-c-kwong/
+  photo: people/amy-kwong.jpg
+- name: Sebastian Gieske
+  major: Chemical Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/sebastian-gieske-33174a385
+  photo: people/sebastian-gieske.jpg
+- name: Dana Wadsley
+  major: Chemistry
+  graduation: May 2027
+  linkedin: https://www.linkedin.com/in/danawadsley
+  photo: people/dana-wadsley.jpg
+- name: Isabelle Rivera
+  major: Aerospace Engineering / Geology
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/isabelle-rivera-46b437299
+  photo: people/isabelle-rivera.jpg

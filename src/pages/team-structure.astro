@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import PersonCard from '../components/PersonCard.astro';
+import { team, subteams, image } from '../lib/content';
+
+const featured = team.featured_subteams.map((slug) => subteams.find((s) => s.slug === slug)!);
+---
+<Base title="Team Structure" description="UMD Loop's executive board and subteams.">
+  <h1 class="page-title">Executive Leadership</h1>
+  <div class="execs">
+    {team.executives.map((p) => <PersonCard person={p} size="exec" />)}
+  </div>
+
+  <h2 class="page-title">Subteams</h2>
+  <div class="subteams">
+    {featured.map((s) => (
+      <article>
+        <Image src={image(s.cover!)} alt="" width={201} height={201} widths={[201, 402]} sizes="201px" />
+        <h3>{s.name}</h3>
+        <Button href={`/${s.slug}/`}>Learn More</Button>
+      </article>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .execs {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 100px;
+    width: min(1140px, 100% - 40px); margin: 0 auto 64px;
+  }
+  .execs > :global(*) { width: 310px; }
+  .subteams {
+    display: grid; grid-template-columns: repeat(3, 201px); justify-content: center; gap: 22px 214px;
+    padding-bottom: 80px;
+  }
+  .subteams article { display: flex; flex-direction: column; align-items: center; }
+  .subteams :global(img) { width: 201px; aspect-ratio: 1; object-fit: cover; }
+  .subteams h3 { font-size: 28px; font-weight: 850; margin: 18px 0 6px; white-space: nowrap; }
+  @media (max-width: 1100px) { .subteams { gap: 32px 80px; } }
+  @media (max-width: 750px) {
+    .subteams { grid-template-columns: 1fr; gap: 40px; }
+    .execs { gap: 56px; }
+  }
+</style>

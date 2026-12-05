@@ -1,0 +1,43 @@
+name: Electrical
+title: Electrical Subteam
+order: 5
+description: >-
+  The Electrical Subteam develops and manages the rover’s power system and hardware interfaces
+  between mechanical and software systems. Custom modular PCBs are developed to manipulate
+  the rover’s actuators and sensors through CAN, an industry grade communication protocol.
+  Each PCB uses an STM32 chip programmed with a custom firmware capable of performing several
+  tasks at once. A multi-frequency radio system is configured to manage RF communication between
+  the rover, drone, and base station.
+cover: subteams/electrical.jpg
+members:
+- name: Priyanka Chatterjee
+  major: Electrical Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/pchatterjee2028/
+  photo: people/priyanka-chatterjee.jpg
+  lead: true
+- name: Aarav Desai
+  major: Computer Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/aarav-desai-b222522a7
+  photo: people/aarav-desai.jpg
+- name: Asgar Talajawala
+  major: Electrical Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/asgar-talajawala
+  photo: people/asgar-talajawala.jpg
+- name: Thi Le
+  major: Electrical/Computer Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/thi-le
+  photo: people/thi-le.jpg
+- name: Neha Trikha
+  major: Computer Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/neha-trikha-997279329/
+  photo: people/neha-trikha.jpg
+- name: Abhiraaj Nath
+  major: Electrical Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/abhiraaj-nath-8916a9387/
+  photo: people/abhiraaj-nath.jpg

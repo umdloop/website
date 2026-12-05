@@ -1,0 +1,44 @@
+name: Drive
+title: Drive Subteam
+order: 1
+description: >-
+  The Drive Subteam designs and assembles the rover’s chassis, suspension, and propulsion
+  systems. The sheet-metal chassis is designed to efficiently integrate custom PCBs for rover
+  control, modular science and arm payloads, and the rocker suspension system, while effectively
+  absorbing impact loads and protecting electronics from external environments. Custom 3D-printed
+  wheels and a four-wheel swerve system allow for seamless steering and traversal over a variety
+  of terrain types and obstacles.
+cover: subteams/drive.jpg
+members:
+- name: Todd Lazoff
+  major: Mechanical Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/todd-lazoff-6654b5353/
+  photo: people/todd-lazoff.jpg
+  lead: true
+- name: Hannah Spratt
+  major: Mechanical Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/hannah-spratt-38485b330
+  photo: people/hannah-spratt.jpg
+- name: Yash Santhosh
+  major: Computer Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/yashwanth-santhosh-kumar-80028a328
+  photo: people/yash-santhosh.jpg
+- name: Nico Giotis
+  major: Mechanical Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/nicolas-giotis/
+  photo: people/nico-giotis.jpg
+- name: Makenzie Kunsaitis
+  major: Aerospace Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/makenzie-kunsaitis-926300348
+  photo: people/makenzie-kunsaitis.jpg
+- name: Rachit Raval
+  role: ''
+  major: Aerospace Engineering
+  graduation: May 2027
+  linkedin: https://www.linkedin.com/in/rachitraval
+  photo: people/rachit-raval.jpg

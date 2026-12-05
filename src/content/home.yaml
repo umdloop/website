@@ -1,0 +1,19 @@
+photo_strip:
+- home/strip-1.jpg
+- home/strip-2.jpg
+- home/strip-3.jpg
+tagline: University of Maryland URC Rover Team
+intro: >-
+  Originally founded by President Pines, UMD Loop has been providing undergraduate students
+  with hands-on experience and team building skills for over 10 years. We have previously
+  competed in the Hyperloop and Not-a-Boring competitions before entering the University Rover
+  Challenge. Now in our 4th year of URC, UMD Loop continues to make kick-ass engineers and
+  compete in world-class competitions.
+story_image: home/story.jpg
+philosophy: We make KICK-ASS engineers and win competitions, in that order!
+rover_image: home/rover.jpg
+rover_features:
+- Rocker Suspension
+- Onboard Life-Detection System
+- 6 Degree-of-Freedom Robotic Arm
+- Autonomous Navigation

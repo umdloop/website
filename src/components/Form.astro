@@ -1,0 +1,115 @@
+---
+// Renders a form from src/content/forms.yaml and posts it to the team's
+// Google Apps Script, which adds a row to the Google Sheet and emails the team.
+import { site, forms } from '../lib/content';
+interface Props { form: 'contact' | 'interest'; variant?: 'plain' | 'card' }
+const { form, variant = 'plain' } = Astro.props;
+const config = forms[form];
+const endpoint = site.forms.endpoint;
+---
+<form class:list={['form', variant]} data-endpoint={endpoint} data-form={form} novalidate>
+  {config.fields.map((f) => (
+    <div class="field">
+      {f.type === 'radio' ? (
+        <fieldset>
+          <legend>{f.label}{f.required && <span aria-hidden="true"> *</span>}</legend>
+          {f.options?.map((o) => (
+            <label class="choice"><input type="radio" name={f.name} value={o} required={f.required} /> {o}</label>
+          ))}
+        </fieldset>
+      ) : (
+        <Fragment>
+          <label for={`${form}-${f.name}`}>{f.label}{f.required && <span aria-hidden="true"> *</span>}</label>
+          {f.type === 'textarea' ? (
+            <textarea id={`${form}-${f.name}`} name={f.name} required={f.required} rows="4"></textarea>
+          ) : f.type === 'select' ? (
+            <select id={`${form}-${f.name}`} name={f.name} required={f.required}>
+              <option value="">Choose…</option>
+              {f.options?.map((o) => <option>{o}</option>)}
+            </select>
+          ) : (
+            <input id={`${form}-${f.name}`} name={f.name} type={f.type} required={f.required}
+              autocomplete={f.type === 'email' ? 'email' : f.name === 'first_name' ? 'given-name' : f.name === 'last_name' ? 'family-name' : undefined} />
+          )}
+        </Fragment>
+      )}
+    </div>
+  ))}
+  <div class="trap" aria-hidden="true">
+    <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <button type="submit">{config.submit}</button>
+  <p class="status" role="status" aria-live="polite"></p>
+  <p class="done" hidden>{config.success}</p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form.form')) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const done = form.querySelector<HTMLElement>('.done')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const started = Date.now();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        status.textContent = 'This form is not connected yet. Please email umdloop@gmail.com instead.';
+        return;
+      }
+      const data = new URLSearchParams();
+      data.set('form', form.dataset.form!);
+      data.set('elapsed', String(Date.now() - started));
+      for (const [k, v] of new FormData(form)) data.append(k, String(v));
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'rejected');
+        for (const el of form.querySelectorAll<HTMLElement>('.field, .trap, button')) el.hidden = true;
+        status.textContent = '';
+        done.hidden = false;
+      } catch {
+        status.textContent = 'Something went wrong sending this. Please try again, or email umdloop@gmail.com.';
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .form { display: grid; gap: 14px; width: min(352px, 100%); margin: 0 auto; }
+  .field { display: grid; gap: 6px; }
+  label, legend { font-size: 14px; font-weight: 850; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  legend { margin-bottom: 8px; line-height: 1.45; }
+  input:not([type='radio']), textarea, select {
+    width: 100%; min-height: 40px; padding: 8px 16px;
+    border: 1px solid #8a7a75; border-radius: 20px; background: var(--field);
+    color: var(--maroon); font-size: 16px; font-weight: 600;
+  }
+  textarea { border-radius: 20px; resize: vertical; min-height: 96px; }
+  .choice { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+  .choice input { width: 20px; height: 20px; accent-color: var(--maroon); margin: 0; }
+  button {
+    height: 43px; border-radius: 100px; border: 1px solid var(--maroon);
+    background: var(--pink); color: var(--maroon); font-size: 16px; font-weight: 850; cursor: pointer;
+  }
+  button:hover { background: var(--maroon); color: var(--cream); }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .status { font-size: 14px; min-height: 1em; }
+  .done { font-size: 18px; text-align: center; padding: 24px 0; }
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* The interest form sits on a frosted card over a photo. */
+  .card { width: 100%; gap: 18px; }
+  .card input:not([type='radio']), .card textarea {
+    border-radius: 6px; background: transparent; border: 1px solid #4a3a36;
+  }
+  .card button { border-radius: 0; background: var(--maroon); color: var(--cream); border: 0; height: 41px; }
+  .card button:hover { background: var(--ink); }
+</style>

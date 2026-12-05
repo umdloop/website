@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { competitions, image } from '../../lib/content';
+
+export function getStaticPaths() {
+  return competitions.filter((c) => !c.link).map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+<Base title={c.title} description={c.summary}>
+  <h1 class="page-title">{c.title}</h1>
+  {c.gallery && c.gallery.length > 0 && <Gallery photos={c.gallery} label={`${c.title} photos`} />}
+  <div class="container body">
+    {c.heading && <h2>{c.heading}</h2>}
+    {c.body && <p class="lead">{c.body}</p>}
+    {c.press && (
+      <ul class="press">
+        {c.press.map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.title}</a></li>)}
+      </ul>
+    )}
+  </div>
+  {c.awards && (
+    <section class="awards">
+      <h2 class="heading-rule container">Awards</h2>
+      <div class="award-grid">
+        {c.awards.map((a) => (
+          <figure>
+            <Image src={image(a.image)} alt={a.title} widths={[495, 990]} sizes="(max-width: 750px) 100vw, 495px" />
+            <figcaption>{a.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .body { padding: 32px 0 56px; }
+  .body h2 { font-size: 30px; font-weight: 850; color: var(--maroon); margin-bottom: 20px; }
+  .lead { font-size: 14px; line-height: 1.7; text-align: center; }
+  .press { list-style: none; padding: 0; margin-top: 40px; display: grid; gap: 22px; }
+  .press a { font-size: 14px; font-weight: 850; }
+  .awards { padding-bottom: 40px; }
+  .award-grid { display: flex; justify-content: center; gap: 68px; flex-wrap: wrap; padding: 0 20px; }
+  figure { margin: 0; width: min(495px, 100%); }
+  figure :global(img) { width: 100%; aspect-ratio: 495 / 400; object-fit: cover; }
+  figcaption { font-size: 14px; text-align: center; margin-top: 28px; }
+  .heading-rule { font-size: 38px; }
+  @media (max-width: 750px) {
+    .body h2 { text-align: center; font-size: 24px; }
+    .press { text-align: center; }
+    .award-grid { gap: 32px; }
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; dark?: boolean; chevron?: boolean; class?: string }
+const { href, dark = false, chevron = true, class: cls } = Astro.props;
+const external = /^https?:/.test(href);
+---
+<a class:list={['button', { dark }, cls]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+  <slot />{chevron && <Icon name="chevron" />}
+</a>

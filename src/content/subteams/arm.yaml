@@ -1,0 +1,43 @@
+name: Arm
+title: Arm Subteam
+order: 2
+description: >-
+  The Arm Subteam designs and fabricates a six degree-of-freedom robotic manipulator capable
+  of performing various tasks requiring high-precision and dexterity. The base turntable and
+  belt-elbow systems allow for easy maneuverability while maintaining high structural integrity
+  and carrying heavy loads. Custom wrist and gripper mechanisms are specifically designed
+  for precise manipulation and control of switches, payloads, and various objects for different
+  competition missions.
+cover: subteams/arm.jpg
+members:
+- name: Brandon Drapeau
+  major: Mechanical Engineering
+  graduation: May 2027
+  linkedin: https://www.linkedin.com/in/brandon-drapeau/
+  photo: people/brandon-drapeau.jpg
+  lead: true
+- name: Adithya Kidambi
+  major: Mechanical Engineering
+  graduation: May 2027
+  linkedin: https://www.linkedin.com/in/adithyakidambi1/
+  photo: people/adithya-kidambi.jpg
+- name: Timothy Alper
+  major: Mechanical Engineering
+  graduation: May 2027
+  linkedin: https://www.linkedin.com/in/timothy-alper-9b5160254/
+  photo: people/timothy-alper.jpg
+- name: Deniz Ayhan
+  major: Mechanical Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/denizayhannn/
+  photo: people/deniz-ayhan.jpg
+- name: Owen Liang
+  major: Mechanical Engineering
+  graduation: May 2028
+  linkedin: https://www.linkedin.com/in/o-liang/
+  photo: people/owen-liang.jpg
+- name: Rowand Zara
+  major: Mechanical Engineering
+  graduation: May 2029
+  linkedin: https://www.linkedin.com/in/rowandzara
+  photo: people/rowand-zara.jpg

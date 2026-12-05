@@ -1,0 +1,23 @@
+title: Hyperloop Competition 1
+date: January 2017
+order: 7
+summary: >-
+  The first Hyperloop competition was held in January 2017, where teams from around the world
+  competed to design and build the best pod. The competition was held at SpaceX's headquarters
+  in Hawthorne, California, and was judged based on speed, safety, and design.
+image: history/hyperloop-competition-1.jpg
+gallery:
+- history/hyperloop-competition-1-1.jpg
+- history/hyperloop-competition-1-2.jpg
+press:
+- title: UMD Team Takes Top Spot in Performance & Operations at SpaceX Hyperloop Competition
+  url: >-
+    https://eng.umd.edu/news/story/umd-team-takes-top-spot-in-performance-amp-operations-at-spacex-hyperloop-competition
+- title: About 60 University of Maryland students are helping pave the way for high-speed
+    travel
+  url: https://dbknews.com/2017/02/16/umd-hyperloop-space-x-competition/
+awards:
+- title: Design Weekend Award
+  image: history/design-weekend-award.jpg
+- title: Performance in Operations Award
+  image: history/performance-in-operations-award.jpg

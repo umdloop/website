@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { home, image } from '../lib/content';
+import logoBlack from '../assets/brand/logo-black.png';
+
+const [left, middle, right] = home.photo_strip.map(image);
+---
+<Base>
+<div class="home">
+  <div class="strip" aria-hidden="true">
+    <Image src={left} alt="" widths={[600, 1200]} sizes="600px" class="side" loading="eager" />
+    <Image src={middle} alt="" widths={[641, 1282]} sizes="(max-width: 750px) 100vw, 641px" class="mid" loading="eager" />
+    <Image src={right} alt="" widths={[600, 1200]} sizes="600px" class="side" loading="eager" />
+  </div>
+
+  <section class="intro-title">
+    <h1>
+      <span class="we-are">We are</span>
+      <Image src={logoBlack} alt="UMD Loop" width={505} widths={[505, 1010]} sizes="(max-width: 750px) 80vw, 505px" class="wordmark" />
+    </h1>
+    <p class="tagline">{home.tagline}</p>
+  </section>
+
+  <section class="row story">
+    <div class="cell text"><p>{home.intro}</p></div>
+    <div class="cell photo">
+      <Image src={image(home.story_image)} alt="UMD Loop's Hyperloop pod in the test tube" widths={[480, 960]} sizes="(max-width: 750px) 100vw, 33vw" />
+    </div>
+    <div class="cell panel gradient">
+      <h2>Our<br />Story</h2>
+      <span class="dash" aria-hidden="true"></span>
+      <Button href="/history/" dark chevron={false}>Read More</Button>
+    </div>
+  </section>
+
+  <section class="philosophy">
+    <h2>Team Philosophy</h2>
+    <p>{home.philosophy}</p>
+  </section>
+
+  <section class="row rover">
+    <div class="cell panel maroon">
+      <h2>Our<br />Rover</h2>
+      <span class="dash" aria-hidden="true"></span>
+      <Button href="/urc/">See More</Button>
+    </div>
+    <div class="cell photo">
+      <Image src={image(home.rover_image)} alt="UMD Loop's rover outside a campus building" widths={[480, 960, 1440]} sizes="(max-width: 750px) 100vw, 33vw" />
+    </div>
+    <div class="cell features">
+      <ul>{home.rover_features.map((f) => <li>{f}</li>)}</ul>
+    </div>
+  </section>
+</div>
+</Base>
+
+<style>
+  .strip { display: flex; justify-content: center; gap: 21px; overflow: hidden; height: 345px; }
+  .strip :global(img) { flex: none; height: 345px; object-fit: cover; }
+  .strip :global(.side) { width: 600px; }
+  .strip :global(.mid) { width: 641px; }
+
+  .intro-title { padding: 80px 20px 72px; text-align: center; }
+  h1 { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin-left: -60px; }
+  .we-are { font-size: 80px; font-weight: 850; line-height: 1; }
+  h1 :global(.wordmark) { width: 505px; height: auto; margin-top: 6px; }
+  .tagline { font-size: 28px; font-weight: 850; margin-top: 8px; }
+
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .story { height: 584px; }
+  .rover { height: 470px; background: var(--pink); }
+  .cell { position: relative; overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .text { display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .text p { max-width: 271px; font-size: 18px; text-align: center; line-height: 1.6; }
+
+  .panel { display: flex; flex-direction: column; justify-content: center; padding: 0 90px; }
+  .panel h2 { font-size: 56px; font-weight: 850; line-height: 1.15; color: var(--cream); }
+  .dash { display: block; width: 18px; height: 1px; background: var(--cream); margin: 22px 0 48px; }
+  .gradient { background: linear-gradient(73deg, var(--cream) 17%, var(--red) 74.5%); align-items: flex-end; text-align: right; padding: 0 80px; }
+  .maroon { background: var(--maroon); align-items: flex-start; padding-left: 168px; }
+  .maroon .dash { margin-bottom: 52px; }
+
+  .philosophy { padding: 72px 20px 64px; text-align: center; }
+  .philosophy h2 { font-size: 72px; font-weight: 850; line-height: 1.2; }
+  .philosophy p { font-size: 22px; max-width: 423px; margin: 16px auto 0; line-height: 1.4; }
+
+  .features { display: flex; align-items: center; padding: 0 40px; }
+  .features ul { padding-left: 20px; display: grid; gap: 34px; }
+  .features li { font-size: 18px; color: var(--maroon); }
+
+  @media (max-width: 1100px) {
+    .panel { padding: 0 40px; }
+    .maroon { padding-left: 40px; }
+    .panel h2 { font-size: 44px; }
+  }
+
+  /* Phones: the single-column order Wix used on its mobile site. */
+  @media (max-width: 750px) {
+    .strip { height: auto; }
+    .strip :global(.side) { display: none; }
+    .strip :global(.mid) { width: 100%; height: auto; aspect-ratio: 641 / 345; }
+    .strip { order: 2; }
+    .home { display: flex; flex-direction: column; }
+    .intro-title { order: 1; padding: 28px 20px; }
+    .we-are { display: none; }
+    h1 { margin: 0; }
+    h1 :global(.wordmark) { width: min(300px, 80vw); }
+    .tagline { font-size: 24px; line-height: 1.25; margin-top: 16px; }
+    .story { order: 3; }
+    .rover { order: 4; }
+    .philosophy { order: 5; padding: 40px 20px 48px; }
+    .row { grid-template-columns: 1fr; height: auto; }
+    .story .photo { display: none; }
+    .story .gradient { order: -1; }
+    .panel, .gradient, .maroon { background: var(--maroon); align-items: center; text-align: center; padding: 36px 20px 40px; }
+    .panel h2 br { display: none; }
+    .panel h2 { font-size: 36px; }
+    .dash { margin: 14px 0 24px; width: 30px; }
+    .maroon .dash { margin-bottom: 24px; }
+    .text { padding: 28px 20px; }
+    .text p { max-width: 560px; font-size: 14px; line-height: 1.9; }
+    .photo :global(img) { aspect-ratio: 4 / 3; height: auto; }
+    .features { padding: 32px 30px; border-top: 1px solid var(--maroon); }
+    .features ul { gap: 28px; }
+    .philosophy h2 { font-size: 22px; }
+    .philosophy p { font-size: 22px; max-width: 260px; }
+  }
+</style>

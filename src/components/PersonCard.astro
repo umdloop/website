@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { image, type Person } from '../lib/content';
+
+interface Props { person: Person & { bio?: string }; size?: 'small' | 'large' | 'exec' }
+const { person, size = 'small' } = Astro.props;
+const px = { small: 170, large: 257, exec: 201 }[size];
+---
+<article class:list={['person', size]}>
+  <Image src={image(person.photo)} alt={person.name} width={px} height={px} widths={[px, px * 2]} sizes={`${px}px`} class="photo" />
+  <h3>
+    {person.name}
+    {person.linkedin && (
+      <a class="li" href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} on LinkedIn`}>
+        <Icon name="linkedin-badge" />
+      </a>
+    )}
+  </h3>
+  {person.role && <p class="role">{person.role}</p>}
+  {person.major && <p class="major">{person.major}</p>}
+  {person.graduation && <p class="grad">{person.graduation}</p>}
+  {person.bio && <p class="bio">{person.bio}</p>}
+</article>
+
+<style>
+  .person { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .photo { aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
+  .small .photo { width: 170px; }
+  .large .photo { width: 257px; }
+  .exec .photo { width: 201px; }
+  h3 { font-size: 22px; font-weight: 850; line-height: 1.3; color: var(--maroon); display: inline-flex; align-items: center; gap: 8px; }
+  .exec h3 { font-size: 28px; color: var(--ink); }
+  .li { display: inline-block; width: 20px; height: 20px; color: #a51d2d; flex: none; }
+  .exec .li { width: 27px; height: 27px; }
+  .li :global(svg) { width: 100%; height: 100%; fill: currentColor; }
+  .li:hover { color: var(--maroon); }
+  .role { font-size: 18px; margin-top: 4px; }
+  .major { font-size: 16px; line-height: 1.4; max-width: 300px; }
+  .grad { font-size: 14px; }
+  .exec .major { font-size: 12px; margin-top: 4px; }
+  .bio { font-size: 12px; line-height: 1.75; margin-top: 10px; max-width: 310px; font-weight: 700; }
+</style>

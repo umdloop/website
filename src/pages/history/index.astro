@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import { competitions, image } from '../../lib/content';
+---
+<Base title="History" description="UMD Loop's competitions: three years of the University Rover Challenge, the Not-a-Boring Competition and four SpaceX Hyperloop competitions.">
+  <h1 class="page-title">Competitions</h1>
+  <div class="list">
+    {competitions.map((c, i) => (
+      <article class:list={['entry', { flip: i % 2 === 1 }]}>
+        <Image src={image(c.image)} alt={c.title} widths={[480, 960]} sizes="(max-width: 750px) 100vw, 480px" class="pic" />
+        <div class="text">
+          <h2>{c.title}</h2>
+          <p class="date">{c.date}</p>
+          <p class="summary">{c.summary}</p>
+          <Button href={c.link ?? `/history/${c.slug}/`}>Learn More</Button>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .list { width: min(1200px, 100% - 40px); margin: 0 auto 64px; display: grid; gap: 64px; }
+  .entry { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .entry :global(.pic) { width: 100%; max-width: 560px; justify-self: end; aspect-ratio: 533 / 307; object-fit: cover; }
+  .flip :global(.pic) { order: 2; justify-self: start; }
+  .text { max-width: 585px; font-family: var(--grotesk); font-weight: 400; }
+  h2 { font-size: 20px; font-weight: 700; color: var(--maroon); }
+  .date { font-size: 14px; margin: 8px 0 12px; }
+  .summary { font-size: 16px; line-height: 1.55; margin-bottom: 28px; }
+  @media (max-width: 750px) {
+    .list { gap: 48px; }
+    .entry { grid-template-columns: 1fr; gap: 20px; }
+    .entry :global(.pic), .flip :global(.pic) { order: 0; justify-self: stretch; max-width: none; }
+    .text { text-align: center; }
+  }
+</style>

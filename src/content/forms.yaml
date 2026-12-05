@@ -1,0 +1,29 @@
+# The questions on the contact and interest forms. Each field's `name` becomes
+# a column in the Google Sheet, so keep names stable once responses arrive.
+# type: text, email, textarea, radio or select (radio and select need options).
+contact:
+  submit: Submit
+  success: Thanks! We got your message and will reply by email.
+  fields:
+    - { name: first_name, label: First Name, type: text, required: true }
+    - { name: last_name, label: Last Name, type: text, required: true }
+    - { name: email, label: Email, type: email, required: true }
+    - { name: message, label: Message, type: textarea, required: true }
+
+interest:
+  submit: Submit
+  success: Thanks for your interest in UMD Loop! We'll be in touch by email.
+  fields:
+    - { name: first_name, label: First Name, type: text, required: true }
+    - { name: last_name, label: Last Name, type: text, required: true }
+    - { name: year, label: "Year (Fr./Soph./Jun./Sen.)", type: text, required: true }
+    - { name: major, label: Major, type: text, required: true }
+    - { name: email, label: Email, type: email, required: true }
+    - { name: why_join, label: "Why do you want to join the team?", type: textarea, required: true }
+    - name: winter_challenge
+      label: >-
+        Are you available to complete a one-week independent challenge over winter break?
+        An email will be sent out with more information to those interested.
+      type: radio
+      required: true
+      options: [ "Yes" ]

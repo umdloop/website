@@ -1,0 +1,38 @@
+# Site-wide settings: menu, footer, social links and where forms send.
+name: UMD Loop
+description: >-
+  UMD Loop is the University of Maryland's student rover team, competing in the University
+  Rover Challenge after years of Hyperloop and Not-a-Boring competitions.
+email: umdloop@gmail.com
+
+nav:
+  - { label: Home, href: / }
+  - { label: History, href: /history/ }
+  - { label: Workspaces, href: /workspaces/ }
+  - { label: Team Structure, href: /team-structure/ }
+  - { label: URC, href: /urc/ }
+  - { label: Interest Form, href: /interest-form/ }
+
+footer:
+  columns:
+    - title: Join Us
+      links:
+        - { label: Learn More, href: /interest-form/ }
+    - title: Contact Us
+      links:
+        - { label: About Us, href: /history/ }
+        - { label: Contact, href: /contact-us/ }
+        - { label: Sponsor, href: /contact-us/#sponsor }
+  copyright: ©{year} by UMD Loop. All rights reserved.
+
+social:
+  instagram: https://www.instagram.com/umdloop/
+  youtube: https://www.youtube.com/channel/UCXreWkCWucsh5GZpFJ1E4rA
+  linkedin: https://www.linkedin.com/company/umdloop/
+
+donate: https://giving.umd.edu/campaigns/bespoke?kwodcpreselect=KDC-EN23710&kwodcfilter=KDC-EN23710
+
+forms:
+  # The Google Apps Script web app URL that stores submissions in the team's
+  # Google Sheet. See docs/forms.md. Until it is set, forms say they cannot send.
+  endpoint: ""
