@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    # Only the team's copy deploys; forks and personal copies just skip.
+    if: github.repository_owner == 'umdloop'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
