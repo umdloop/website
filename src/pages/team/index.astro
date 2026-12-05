@@ -55,7 +55,7 @@ const heroPhoto = 'photos/team-urc-banner.jpg';
 </Base>
 
 <style>
-  .light { color: #ff8796; }
+  .light { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
   h1 { max-width: 12ch; }
   .jump { position: sticky; top: var(--header-h); z-index: 10; background: var(--sand); border-bottom: 1px solid var(--line); }
   .jump ul { list-style: none; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 12px; }
@@ -65,7 +65,8 @@ const heroPhoto = 'photos/team-urc-banner.jpg';
     border: 1px solid var(--line);
   }
   .jump a:hover { border-color: var(--ink); }
-  .execs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 28px; }
+  .execs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px 24px; align-items: start; }
+  @media (max-width: 1100px) { .execs { grid-template-columns: repeat(3, 1fr); } }
   .subteam-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 64px; align-items: end; margin-bottom: 40px; }
   .about { display: grid; gap: 10px; justify-items: start; color: var(--muted); }
   .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 36px 24px; }

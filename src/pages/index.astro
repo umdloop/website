@@ -114,7 +114,7 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
 </Base>
 
 <style>
-  .light { color: #ff8796; }
+  .light { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
   .hero-text { font-size: clamp(18px, 1.8vw, 22px); max-width: 46ch; margin: 24px 0 32px; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
   h1 { max-width: 10ch; }
 
@@ -152,7 +152,7 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
 
   .reverse { grid-template-columns: 0.8fr 1.2fr; }
   :global(.sponsor-photo) { aspect-ratio: 4 / 5; object-fit: cover; }
-  .logos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; margin-bottom: 36px; }
+  .logos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; margin: 8px 0 36px; }
   .logos :global(img) { height: 36px; width: auto; max-width: 190px; object-fit: contain; filter: grayscale(1); opacity: 0.8; }
   .logos li:nth-child(3) :global(img) { height: 62px; }
 

@@ -8,18 +8,19 @@ Almost everything you would change lives in YAML files in `src/content/`. Edit t
 
 | To change | Edit |
 |---|---|
-| A subteam's description or members | `src/content/subteams/<subteam>.yaml` |
+| A subteam's description, cover photo or members | `src/content/subteams/<subteam>.yaml` |
 | The executive board | `src/content/team.yaml` |
-| Which subteams appear on Team Structure | `featured_subteams` in `src/content/team.yaml` |
+| Which subteams appear on the Team, Home and Join pages | `featured_subteams` in `src/content/team.yaml` |
 | A competition, or add a new one | `src/content/competitions/<competition>.yaml` |
-| Home page text and photos | `src/content/home.yaml` |
+| Home page text, stats, missions and photos | `src/content/home.yaml` |
+| The Rover page: systems and video | `src/content/rover.yaml` |
 | Workspaces | `src/content/workspaces.yaml` |
 | Sponsor logos | `src/content/sponsors.yaml` |
 | Contact page text | `src/content/contact.yaml` |
 | Form questions | `src/content/forms.yaml` |
 | Menu, footer, social links, donate link | `src/content/site.yaml` |
 
-Photos go in `src/assets/` and are referred to by their path inside that folder, for example `photo: people/jane-doe.jpg`. Headshots should be square and at least 600 pixels wide; the site makes smaller copies itself.
+Photos go in `src/assets/` and are referred to by their path inside that folder, for example `photo: people/jane-doe.jpg`. Team and competition photos are in `src/assets/photos/`; keep them around 2400 pixels on the long side. Headshots should be square and at least 600 pixels wide; the site makes smaller copies itself.
 
 ### Adding a member
 
@@ -34,13 +35,13 @@ Photos go in `src/assets/` and are referred to by their path inside that folder,
      photo: people/jane-doe.jpg
    ```
 
-   `lead: true` shows someone larger, above the rest. `role:` adds a line such as "Business Lead". Everything except `name` and `photo` is optional.
+   `lead: true` adds a "Lead" tag to their photo; `role:` replaces it with a title such as "Business Lead". Everything except `name` and `photo` is optional.
 
 If a file has a mistake, such as a misspelt photo name, the build fails and the error names the file and the field. The live site keeps the last version that built until it is fixed.
 
 ### Adding a competition
 
-Copy an existing file in `src/content/competitions/`. `order` sets its place on the History page (1 is the top). With `link: /urc/` its Learn More button goes to that page; without a link it gets its own page built from `body`, `gallery`, `press` and `awards`.
+Copy an existing file in `src/content/competitions/`. `order` sets its place on the History page (1 is the top). University Rover Challenge entries appear under "The rover years", everything else under "Before the rover". With `link: /rover/` the entry links to that page; without a link it gets its own page built from `body`, `gallery`, `press` and `awards`.
 
 ## Forms
 

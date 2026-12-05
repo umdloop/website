@@ -38,7 +38,7 @@ const firstSentence = (s: string) => s.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? s
 </Base>
 
 <style>
-  .light { color: #ff8796; }
+  .light { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
   h1 { max-width: 13ch; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
   .form-card { background: #fff; border-radius: 8px; padding: clamp(24px, 4vw, 44px); box-shadow: 0 20px 60px -30px rgba(29, 16, 13, 0.35); }

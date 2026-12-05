@@ -10,7 +10,7 @@ const subteamName = (slug: string) => subteams.find((s) => s.slug === slug)?.nam
 <Base title="The Rover" description="How UMD Loop's Mars rover is built, and the University Rover Challenge missions it competes in." overlay image={image(rover.hero)}>
   <Hero src={rover.hero} alt={rover.hero_alt} size="medium" position="50% 60%">
     <span class="eyebrow light">The rover</span>
-    <h1>Built for a desert that stands in for Mars</h1>
+    <h1>Made for Mars. Tested in Utah.</h1>
   </Hero>
 
   <section class="section">
@@ -99,7 +99,7 @@ const subteamName = (slug: string) => subteams.find((s) => s.slug === slug)?.nam
 </Base>
 
 <style>
-  .light { color: #ff8796; }
+  .light { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
   h1 { max-width: 13ch; }
   .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); }
   .intro-text { display: grid; gap: 20px; }
