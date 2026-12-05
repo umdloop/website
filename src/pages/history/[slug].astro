@@ -1,56 +1,71 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Gallery from '../../components/Gallery.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
 import { competitions, image } from '../../lib/content';
 
 export function getStaticPaths() {
   return competitions.filter((c) => !c.link).map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
+const photos = (c.gallery ?? []).map((g, i) => ({ image: g, alt: `${c.title}, photo ${i + 1}`, wide: i === 0 }));
 ---
-<Base title={c.title} description={c.summary}>
-  <h1 class="page-title">{c.title}</h1>
-  {c.gallery && c.gallery.length > 0 && <Gallery photos={c.gallery} label={`${c.title} photos`} />}
-  <div class="container body">
-    {c.heading && <h2>{c.heading}</h2>}
-    {c.body && <p class="lead">{c.body}</p>}
-    {c.press && (
-      <ul class="press">
-        {c.press.map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.title}</a></li>)}
-      </ul>
-    )}
-  </div>
-  {c.awards && (
-    <section class="awards">
-      <h2 class="heading-rule">Awards</h2>
-      <div class="award-grid">
-        {c.awards.map((a) => (
-          <figure>
-            <Image src={image(a.image)} alt={a.title} widths={[495, 990]} sizes="(max-width: 750px) 100vw, 495px" />
-            <figcaption>{a.title}</figcaption>
-          </figure>
-        ))}
+<Base title={c.title} description={c.summary} image={image(c.image)}>
+  <section class="page-hero dark">
+    <div class="wrap">
+      <a class="back" href="/history/">← History</a>
+      <span class="eyebrow">{c.date}</span>
+      <h1>{c.title}</h1>
+      {c.heading && <p class="sub">{c.heading}</p>}
+      <p class="lead">{c.body ?? c.summary}</p>
+    </div>
+  </section>
+
+  {photos.length > 0 && (
+    <section class="section">
+      <div class="wrap"><PhotoGrid photos={photos} /></div>
+    </section>
+  )}
+
+  {(c.press || c.awards) && (
+    <section class="section tinted">
+      <div class="wrap details">
+        {c.awards && (
+          <div>
+            <h2>Awards</h2>
+            <div class="awards">
+              {c.awards.map((a) => (
+                <figure>
+                  <Image src={image(a.image)} alt={a.title} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 320px" />
+                  <figcaption>{a.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+        {c.press && (
+          <div>
+            <h2>In the news</h2>
+            <ul class="press">
+              {c.press.map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.title} ↗</a></li>)}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )}
 </Base>
 
 <style>
-  .body { padding: 32px 0 56px; }
-  .body h2 { font-size: 30px; font-weight: 850; color: var(--maroon); margin-bottom: 20px; }
-  .lead { font-size: 14px; line-height: 1.7; text-align: center; }
-  .press { list-style: none; padding: 0; margin-top: 40px; display: grid; gap: 22px; }
-  .press a { font-size: 14px; font-weight: 850; }
-  .awards { padding-bottom: 40px; }
-  .award-grid { display: flex; justify-content: center; gap: 68px; flex-wrap: wrap; padding: 0 20px; }
-  figure { margin: 0; width: min(495px, 100%); }
-  figure :global(img) { width: 100%; aspect-ratio: 495 / 400; object-fit: cover; }
-  figcaption { font-size: 14px; text-align: center; margin-top: 28px; }
-  .heading-rule { font-size: 38px; margin-inline: 20px; }
-  @media (max-width: 750px) {
-    .body h2 { text-align: center; font-size: 24px; }
-    .press { text-align: center; }
-    .award-grid { gap: 32px; }
-  }
+  .back { display: inline-block; color: var(--on-dark-muted); text-decoration: none; margin-bottom: 28px; font-size: 15px; }
+  .back:hover { color: #fff; }
+  .sub { font-family: var(--display); font-weight: 700; font-size: 26px; text-transform: uppercase; margin-top: 16px; color: var(--on-dark); }
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; }
+  .details h2 { font-size: 40px; margin-bottom: 24px; }
+  .awards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  figure :global(img) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius); }
+  figcaption { margin-top: 10px; font-weight: 600; }
+  .press { list-style: none; padding: 0; display: grid; gap: 4px; }
+  .press a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 600; text-decoration: none; }
+  .press a:hover { color: var(--red); }
 </style>

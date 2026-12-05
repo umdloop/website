@@ -7,6 +7,7 @@ description: >-
   and avoid obstacles, and complete autonomous mission objectives with minimal human input.
   Our team works closely with the Drive and Integration teams to ensure accurate movement,
   positioning, and reliable autonomous performance during competition.
+cover: photos/autonav-solo.jpg
 members:
 - name: Rishav Nair
   major: Computer Science

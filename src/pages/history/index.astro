@@ -1,39 +1,67 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Button from '../../components/Button.astro';
 import { competitions, image } from '../../lib/content';
+
+const rover = competitions.filter((c) => c.title.startsWith('University Rover'));
+const before = competitions.filter((c) => !c.title.startsWith('University Rover'));
+const eras = [
+  { title: 'The rover years', note: 'University Rover Challenge', items: rover },
+  { title: 'Before the rover', note: 'Hyperloop and tunnelling', items: before },
+];
 ---
-<Base title="History" description="UMD Loop's competitions: three years of the University Rover Challenge, the Not-a-Boring Competition and four SpaceX Hyperloop competitions.">
-  <h1 class="page-title">Competitions</h1>
-  <div class="list">
-    {competitions.map((c, i) => (
-      <article class:list={['entry', { flip: i % 2 === 1 }]}>
-        <Image src={image(c.image)} alt={c.title} widths={[480, 960]} sizes="(max-width: 750px) 100vw, 480px" class="pic" />
-        <div class="text">
-          <h2>{c.title}</h2>
-          <p class="date">{c.date}</p>
-          <p class="summary">{c.summary}</p>
-          <Button href={c.link ?? `/history/${c.slug}/`}>Learn More</Button>
+<Base title="History" description="UMD Loop's competitions, from SpaceX's Hyperloop pod competitions and the Not-a-Boring Competition to the University Rover Challenge.">
+  <section class="page-hero dark">
+    <div class="wrap">
+      <span class="eyebrow">History</span>
+      <h1>From Hyperloop pods to Mars rovers</h1>
+      <p class="lead">UMD Loop began by building pods for SpaceX's Hyperloop competitions and a tunnelling machine for the Not-a-Boring Competition, then turned to the University Rover Challenge, first competing in 2024.</p>
+    </div>
+  </section>
+
+  {eras.map((era) => (
+    <section class="section era">
+      <div class="wrap">
+        <div class="era-head">
+          <span class="eyebrow">{era.note}</span>
+          <h2>{era.title}</h2>
         </div>
-      </article>
-    ))}
-  </div>
+        <ol class="timeline">
+          {era.items.map((c) => (
+            <li>
+              <p class="date">{c.date}</p>
+              <article>
+                <Image src={image(c.image)} alt="" widths={[400, 700, 1000]} sizes="(max-width: 800px) 100vw, 380px" />
+                <div class="text">
+                  <h3>{c.title}</h3>
+                  <p>{c.summary}</p>
+                  <a class="text-link" href={c.link ?? `/history/${c.slug}/`}>{c.link ? 'About the rover' : 'Photos and awards'} →</a>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
 </Base>
 
 <style>
-  .list { width: min(1200px, 100% - 40px); margin: 0 auto 64px; display: grid; gap: 64px; }
-  .entry { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .entry :global(.pic) { width: 100%; max-width: 500px; justify-self: end; aspect-ratio: 533 / 307; object-fit: cover; }
-  .flip :global(.pic) { order: 2; justify-self: start; }
-  .text { max-width: 585px; font-family: var(--grotesk); font-weight: 400; }
-  h2 { font-size: 20px; font-weight: 700; color: var(--maroon); }
-  .date { font-size: 14px; margin: 8px 0 12px; }
-  .summary { font-size: 16px; line-height: 1.55; margin-bottom: 28px; }
-  @media (max-width: 750px) {
-    .list { gap: 48px; }
-    .entry { grid-template-columns: 1fr; gap: 20px; }
-    .entry :global(.pic), .flip :global(.pic) { order: 0; justify-self: stretch; max-width: none; }
-    .text { text-align: center; }
+  .page-hero h1 { max-width: 13ch; }
+  .era + .era { padding-top: 0; }
+  .era-head { margin-bottom: 40px; }
+  .timeline { list-style: none; padding: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+  .timeline li { position: relative; padding: 0 0 56px 40px; display: grid; grid-template-columns: 140px 1fr; gap: 24px; }
+  .timeline li::before { content: ''; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--red); border: 3px solid var(--sand); }
+  .date { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--red); line-height: 1.3; }
+  article { display: grid; grid-template-columns: 380px 1fr; gap: 32px; align-items: start; }
+  article :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); }
+  .text { display: grid; gap: 12px; justify-items: start; }
+  .text h3 { font-size: 30px; }
+  .text p { color: var(--muted); }
+  @media (max-width: 1000px) {
+    .timeline li { grid-template-columns: 1fr; gap: 10px; }
+    article { grid-template-columns: 1fr; gap: 18px; }
   }
+  @media (max-width: 560px) { .timeline li { padding-left: 24px; } }
 </style>

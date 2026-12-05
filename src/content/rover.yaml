@@ -1,0 +1,58 @@
+# The Rover page.
+intro: >-
+  The University Rover Challenge is a yearly international collegiate engineering robotics
+  competition that challenges skilled engineering teams to design, build, and implement a fully
+  functional Mars rover. URC challenges universities to design the next generation of Mars rovers
+  to one day walk alongside astronauts and explore the Martian surface.
+hero: photos/rover-astronaut-hills.jpg
+hero_alt: The rover and a person in a spacesuit among the striped hills of the Utah desert
+
+systems:
+  - name: Chassis and drive
+    subteam: drive
+    text: >-
+      A sheet-metal chassis carries the custom circuit boards and the arm and science payloads.
+      A rocker suspension, custom 3D-printed wheels and four-wheel swerve steering take it over
+      sand, rock and slopes.
+    image: photos/canyon-climb-wide.jpg
+    alt: The rover climbing between canyon walls
+  - name: Robotic arm
+    subteam: arm
+    text: >-
+      A six degree-of-freedom arm with a turntable base and belt-driven elbow, and custom wrist
+      and gripper mechanisms for switches, payloads and other objects.
+    image: photos/servicing-lander.jpg
+    alt: The arm at the mock lander
+  - name: Life detection
+    subteam: science
+    text: >-
+      Augers, pumps and filters collect and prepare soil samples, which a custom Raman
+      spectrometer, a DNA/RNA fluorometer, colorimetric assays and probes analyze on board.
+    image: photos/science-instruments.jpg
+    alt: The rover's science instruments
+  - name: Software and autonomy
+    subteam: software
+    text: >-
+      ROS 2 ties the rover's sensors and motors together, and Nav2 plans paths and avoids
+      obstacles when it drives itself. Firmware on Zephyr RTOS runs on the circuit boards.
+    image: photos/autonav-hills.jpg
+    alt: The rover driving itself across the desert
+  - name: Electronics
+    subteam: electrical
+    text: >-
+      Modular circuit boards, each with an STM32 chip, talk over CAN bus. A multi-frequency radio
+      system links the rover, the drone and the base station.
+    image: photos/northrop-detail.jpg
+    alt: Close-up of the rover's top panel and emergency stop
+  - name: Drone
+    subteam: drone
+    text: >-
+      A Pixhawk-controlled drone with GPS and a digital FPV camera scouts routes and photographs
+      the terrain ahead of the rover.
+    image: photos/drone-flying.jpg
+    alt: The team's drone in flight
+
+video:
+  title: System Acceptance Review 2026
+  text: The System Acceptance Review video the team submitted for URC 2026.
+  youtube_id: NP9owMBR6V8

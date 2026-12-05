@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../lib/content';
 import Icon from './Icon.astro';
+import logo from '../assets/brand/logo-white.png';
 
 const year = new Date().getFullYear();
 const social = [
@@ -10,43 +12,45 @@ const social = [
 ];
 ---
 <footer class="site-footer">
-  <div class="columns">
-    {site.footer.columns.map((c) => (
-      <div class="col">
-        <h2>{c.title}</h2>
-        <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-      </div>
-    ))}
-    <div class="col">
-      <h2>Social Media</h2>
+  <div class="wrap grid">
+    <div class="brand">
+      <Image src={logo} alt="UMD Loop" width={180} widths={[180, 360]} sizes="180px" />
+      <p>The University of Maryland's Mars rover team, competing in the University Rover Challenge.</p>
+      <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
       <ul class="social">
         {social.map((s) => (
           <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.name}><Icon name={s.icon} /></a></li>
         ))}
       </ul>
     </div>
+    {site.footer.columns.map((c) => (
+      <div class="col">
+        <h2>{c.title}</h2>
+        <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    ))}
   </div>
-  <p class="copyright">{site.footer.copyright.replace('{year}', String(year))}</p>
+  <p class="wrap copyright">{site.footer.copyright.replace('{year}', String(year))}</p>
 </footer>
 
 <style>
-  .site-footer { background: var(--maroon); color: var(--cream); padding: 72px 20px 28px; }
-  .columns { display: flex; justify-content: center; gap: 56px; text-align: center; }
-  h2 { color: var(--rose); font-size: 18px; font-weight: 850; margin-bottom: 8px; }
-  ul { list-style: none; padding: 0; }
-  .columns h2 + ul:not(.social) { display: grid; gap: 2px; }
-  li a { font-size: 16px; font-weight: 850; text-decoration: none; line-height: 1.25; }
-  li a:hover { color: var(--pink); }
-  .col:first-child ul { margin-top: 12px; }
-  .social { display: flex; gap: 12px; justify-content: center; }
-  .social a { display: block; width: 34px; height: 34px; }
+  .site-footer { background: var(--night); color: var(--on-dark-muted); padding: 72px 0 32px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+  .brand { display: grid; gap: 16px; align-content: start; max-width: 340px; }
+  .brand :global(img) { width: 180px; height: auto; }
+  .mail { color: var(--on-dark); text-decoration: none; font-weight: 600; }
+  .mail:hover { text-decoration: underline; }
+  h2 { font-size: 16px; letter-spacing: 0.14em; color: var(--on-dark); margin-bottom: 16px; }
+  ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .col a { text-decoration: none; }
+  .col a:hover { color: var(--on-dark); }
+  .social { display: flex; gap: 14px; }
+  .social a { display: block; width: 26px; height: 26px; color: var(--on-dark); }
+  .social a:hover { color: var(--red); }
   .social :global(svg) { width: 100%; height: 100%; fill: currentColor; }
-  .copyright { margin-top: 84px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 400; }
-
-  @media (max-width: 640px) {
-    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
-    .col:last-child { grid-column: 1 / -1; }
-    .social a { width: 40px; height: 40px; }
-    .copyright { margin-top: 24px; }
+  .copyright { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .brand { grid-column: 1 / -1; }
   }
 </style>

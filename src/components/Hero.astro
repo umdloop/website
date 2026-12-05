@@ -1,0 +1,31 @@
+---
+// A full-bleed photo hero. On phones held upright it can swap to a tall crop.
+import { getImage } from 'astro:assets';
+import { image } from '../lib/content';
+interface Props { src: string; tall?: string; alt: string; size?: 'full' | 'medium'; position?: string }
+const { src, tall, alt, size = 'full', position = 'center' } = Astro.props;
+const wide = image(src);
+const widths = [960, 1440, 1920, 2400].filter((w) => w <= wide.width);
+const wideSet = await Promise.all(widths.map((w) => getImage({ src: wide, width: w, format: 'webp' })));
+const tallSet = tall ? await Promise.all([700, 1100, 1600].map((w) => getImage({ src: image(tall), width: w, format: 'webp' }))) : [];
+const srcset = (set: typeof wideSet) => set.map((i) => `${i.src} ${i.attributes.width}w`).join(', ');
+---
+<section class:list={['hero', 'on-photo', size]}>
+  <picture>
+    {tallSet.length > 0 && <source media="(max-width: 700px) and (orientation: portrait)" srcset={srcset(tallSet)} sizes="100vw" type="image/webp" />}
+    <source srcset={srcset(wideSet)} sizes="100vw" type="image/webp" />
+    <img src={wideSet[wideSet.length - 1].src} alt={alt} style={`object-position: ${position}`} fetchpriority="high" />
+  </picture>
+  <div class="shade"></div>
+  <div class="content wrap"><slot /></div>
+</section>
+
+<style>
+  .hero { position: relative; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--night); }
+  .full { min-height: max(600px, min(100svh, 980px)); }
+  .medium { min-height: max(460px, min(72svh, 720px)); }
+  picture, img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  img { object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 2, 1, 0.25) 0%, rgba(10, 2, 1, 0) 30%, rgba(10, 2, 1, 0.15) 55%, rgba(10, 2, 1, 0.82) 100%); }
+  .content { position: relative; padding-bottom: clamp(48px, 8vw, 96px); padding-top: calc(var(--header-h) + 48px); }
+</style>

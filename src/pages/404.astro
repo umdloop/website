@@ -3,13 +3,16 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 ---
 <Base title="Page not found">
-  <section class="nf">
-    <h1 class="page-title">Page not found</h1>
-    <p>That page doesn't exist, or it moved when the site was rebuilt.</p>
-    <Button href="/">Home</Button>
+  <section class="page-hero dark nf">
+    <div class="wrap">
+      <span class="eyebrow">404</span>
+      <h1>Lost in the desert</h1>
+      <p class="lead">That page doesn't exist, or it moved when the site was rebuilt.</p>
+      <div class="btn-row"><Button href="/">Back to the home page</Button></div>
+    </div>
   </section>
 </Base>
 <style>
-  .nf { text-align: center; padding: 40px 20px 120px; }
-  p { font-size: 18px; margin-bottom: 28px; }
+  .nf { min-height: 70vh; }
+  .nf .lead { margin-bottom: 32px; }
 </style>

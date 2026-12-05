@@ -82,34 +82,29 @@ const endpoint = site.forms.endpoint;
 </script>
 
 <style>
-  .form { display: grid; gap: 14px; width: min(352px, 100%); margin: 0 auto; }
+  .form { display: grid; gap: 18px; width: min(520px, 100%); margin: 0 auto; }
   .field { display: grid; gap: 6px; }
-  label, legend { font-size: 14px; font-weight: 850; }
-  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
-  legend { margin-bottom: 8px; line-height: 1.45; }
+  label, legend { font-size: 14px; font-weight: 600; }
+  label span, legend span { color: var(--red); }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+  legend { margin-bottom: 10px; line-height: 1.5; }
   input:not([type='radio']), textarea, select {
-    width: 100%; min-height: 40px; padding: 8px 16px;
-    border: 1px solid #8a7a75; border-radius: 20px; background: var(--field);
-    color: var(--maroon); font-size: 16px; font-weight: 600;
+    width: 100%; min-height: 48px; padding: 10px 14px;
+    border: 1px solid rgba(29, 16, 13, 0.28); border-radius: var(--radius); background: #fff;
+    font-size: 16px; transition: border-color 0.15s, box-shadow 0.15s;
   }
-  textarea { border-radius: 20px; resize: vertical; min-height: 96px; }
-  .choice { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
-  .choice input { width: 20px; height: 20px; accent-color: var(--maroon); margin: 0; }
+  input:not([type='radio']):focus, textarea:focus, select:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(226, 24, 51, 0.18); }
+  textarea { resize: vertical; min-height: 120px; }
+  .choice { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; }
+  .choice input { width: 20px; height: 20px; accent-color: var(--red); margin: 0; }
   button {
-    height: 43px; border-radius: 100px; border: 1px solid var(--maroon);
-    background: var(--pink); color: var(--maroon); font-size: 16px; font-weight: 850; cursor: pointer;
+    justify-self: start; min-height: 50px; padding: 0 32px; border: 0; border-radius: var(--radius);
+    background: var(--red); color: #fff; cursor: pointer;
+    font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.06em; text-transform: uppercase;
   }
-  button:hover { background: var(--maroon); color: var(--cream); }
+  button:hover { background: var(--red-dark); }
   button:disabled { opacity: 0.6; cursor: wait; }
-  .status { font-size: 14px; min-height: 1em; }
-  .done { font-size: 18px; text-align: center; padding: 24px 0; }
+  .status { font-size: 15px; min-height: 1em; color: var(--muted); }
+  .done { font-size: 18px; font-weight: 600; padding: 16px 0; }
   .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-
-  /* The interest form sits on a frosted card over a photo. */
-  .card { width: 100%; gap: 18px; }
-  .card input:not([type='radio']), .card textarea {
-    border-radius: 6px; background: transparent; border: 1px solid #4a3a36;
-  }
-  .card button { border-radius: 0; background: var(--maroon); color: var(--cream); border: 0; height: 41px; }
-  .card button:hover { background: var(--ink); }
 </style>

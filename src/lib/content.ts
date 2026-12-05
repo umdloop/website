@@ -46,6 +46,7 @@ export const site = load('site.yaml', z.object({
   description: z.string(),
   email: z.string(),
   nav: z.array(link),
+  join: link,
   footer: z.object({
     columns: z.array(z.object({ title: z.string(), links: z.array(link) })),
     copyright: z.string(),
@@ -55,14 +56,16 @@ export const site = load('site.yaml', z.object({
   forms: z.object({ endpoint: z.string() }),
 }));
 
+const photo = z.object({ image: imagePath, alt: z.string(), wide: z.boolean().optional() });
+
 export const home = load('home.yaml', z.object({
-  photo_strip: z.array(imagePath).length(3),
-  tagline: z.string(),
-  intro: z.string(),
-  story_image: imagePath,
-  philosophy: z.string(),
-  rover_image: imagePath,
-  rover_features: z.array(z.string()),
+  hero: z.object({ eyebrow: z.string(), title: z.string(), text: z.string(), image: imagePath, image_tall: imagePath, alt: z.string() }),
+  stats: z.array(z.object({ value: z.string(), label: z.string() })),
+  rover: z.object({ title: z.string(), text: z.string(), image: imagePath, alt: z.string() }),
+  missions: z.array(z.object({ name: z.string(), text: z.string(), image: imagePath, alt: z.string() })),
+  gallery: z.object({ title: z.string(), photos: z.array(photo) }),
+  join: z.object({ title: z.string(), text: z.string(), image: imagePath, alt: z.string() }),
+  sponsors: z.object({ title: z.string(), text: z.string(), image: imagePath, alt: z.string() }),
 }));
 
 const person = z.object({
@@ -92,7 +95,6 @@ export const team = load('team.yaml', z.object({
 for (const slug of team.featured_subteams) {
   const st = subteams.find((s) => s.slug === slug);
   if (!st) throw new Error(`src/content/team.yaml: featured subteam "${slug}" has no file in src/content/subteams/`);
-  if (!st.cover) throw new Error(`src/content/subteams/${slug}.yaml needs a cover image to be featured on Team Structure`);
 }
 
 export const competitions = loadAll('competitions', z.object({
@@ -122,9 +124,12 @@ export const sponsors = load('sponsors.yaml', z.object({
   sponsors: z.array(z.object({ name: z.string(), logo: imagePath, url: z.string().url().optional() })),
 })).sponsors;
 
-export const urc = load('urc.yaml', z.object({
-  what: z.string(),
-  video: z.object({ title: z.string(), youtube_id: z.string() }),
+export const rover = load('rover.yaml', z.object({
+  intro: z.string(),
+  hero: imagePath,
+  hero_alt: z.string(),
+  systems: z.array(z.object({ name: z.string(), subteam: z.string(), text: z.string(), image: imagePath, alt: z.string() })),
+  video: z.object({ title: z.string(), text: z.string(), youtube_id: z.string() }),
 }));
 
 export const contact = load('contact.yaml', z.object({

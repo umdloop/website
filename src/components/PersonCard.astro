@@ -3,41 +3,43 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { image, type Person } from '../lib/content';
 
-interface Props { person: Person & { bio?: string }; size?: 'small' | 'large' | 'exec' }
-const { person, size = 'small' } = Astro.props;
-const px = { small: 170, large: 257, exec: 201 }[size];
+interface Props { person: Person & { bio?: string }; label?: string }
+const { person, label } = Astro.props;
+const tag = person.role ?? label ?? (person.lead ? 'Lead' : undefined);
+const details = [person.major, person.graduation && `Class of ${person.graduation.replace(/^\w+ /, '')}`].filter(Boolean);
 ---
-<article class:list={['person', size]}>
-  <Image src={image(person.photo)} alt={person.name} width={px} height={px} widths={[px, px * 2]} sizes={`${px}px`} class="photo" />
-  <h3>
-    {person.name}
+<article class="person">
+  <div class="photo">
+    <Image src={image(person.photo)} alt="" width={320} height={320} widths={[240, 320, 480, 640]} sizes="(max-width: 600px) 45vw, 240px" />
+    {tag && <span class="tag">{tag}</span>}
+  </div>
+  <div class="text">
+    <h3>{person.name}</h3>
+    {details.length > 0 && <p class="details">{details.join(' · ')}</p>}
+    {person.bio && <p class="bio">{person.bio}</p>}
     {person.linkedin && (
-      <a class="li" href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} on LinkedIn`}>
-        <Icon name="linkedin-badge" />
+      <a class="li" href={person.linkedin} target="_blank" rel="noopener">
+        <Icon name="linkedin" /><span class="visually-hidden">{person.name} on </span>LinkedIn
       </a>
     )}
-  </h3>
-  {person.role && <p class="role">{person.role}</p>}
-  {person.major && <p class="major">{person.major}</p>}
-  {person.graduation && <p class="grad">{person.graduation}</p>}
-  {person.bio && <p class="bio">{person.bio}</p>}
+  </div>
 </article>
 
 <style>
-  .person { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .photo { aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
-  .small .photo { width: 170px; }
-  .large .photo { width: 257px; }
-  .exec .photo { width: 201px; }
-  h3 { font-size: 22px; font-weight: 850; line-height: 1.3; color: var(--maroon); display: inline-flex; align-items: center; gap: 8px; }
-  .exec h3 { font-size: 28px; color: var(--ink); }
-  .li { display: inline-block; width: 20px; height: 20px; color: #a51d2d; flex: none; }
-  .exec .li { width: 27px; height: 27px; }
-  .li :global(svg) { width: 100%; height: 100%; fill: currentColor; }
-  .li:hover { color: var(--maroon); }
-  .role { font-size: 18px; margin-top: 4px; }
-  .major { font-size: 16px; line-height: 1.4; max-width: 300px; }
-  .grad { font-size: 14px; }
-  .exec .major { font-size: 12px; margin-top: 4px; }
-  .bio { font-size: 12px; line-height: 1.75; margin-top: 10px; max-width: 310px; font-weight: 700; }
+  .person { display: flex; flex-direction: column; gap: 14px; }
+  .photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius); background: var(--sand-2); }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .person:hover .photo :global(img) { transform: scale(1.03); }
+  .tag {
+    position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 2px;
+    background: var(--red); color: #fff;
+    font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  h3 { font-size: 22px; }
+  .text { display: grid; gap: 6px; align-content: start; }
+  .details { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .bio { font-size: 15px; line-height: 1.6; margin-top: 6px; }
+  .li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; margin-top: 2px; width: fit-content; }
+  .li:hover { color: var(--red); }
+  .li :global(svg) { width: 15px; height: 15px; fill: currentColor; }
 </style>

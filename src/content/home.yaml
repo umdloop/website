@@ -1,19 +1,74 @@
-photo_strip:
-- home/strip-1.jpg
-- home/strip-2.jpg
-- home/strip-3.jpg
-tagline: University of Maryland URC Rover Team
-intro: >-
-  Originally founded by President Pines, UMD Loop has been providing undergraduate students
-  with hands-on experience and team building skills for over 10 years. We have previously
-  competed in the Hyperloop and Not-a-Boring competitions before entering the University Rover
-  Challenge. Now in our 4th year of URC, UMD Loop continues to make kick-ass engineers and
-  compete in world-class competitions.
-story_image: home/story.jpg
-philosophy: We make KICK-ASS engineers and win competitions, in that order!
-rover_image: home/rover.jpg
-rover_features:
-- Rocker Suspension
-- Onboard Life-Detection System
-- 6 Degree-of-Freedom Robotic Arm
-- Autonomous Navigation
+# Home page. Photos are in src/assets/photos/.
+hero:
+  eyebrow: University of Maryland · UMD Loop
+  title: We build Mars rovers.
+  text: >-
+    UMD Loop is a student team that designs, builds and drives a Mars rover in the University
+    Rover Challenge, held each spring at the Mars Desert Research Station in Utah.
+  image: photos/hero-sunset.jpg
+  image_tall: photos/hero-sunset-vertical.jpg
+  alt: A team member watches the rover in the Utah desert at sunset
+
+stats:
+  - value: 4th
+    label: season in the University Rover Challenge
+  - value: "2026"
+    label: first invitation to the finals in Hanksville, Utah
+  - value: Record
+    label: high score for the Science Mission at URC 2026
+  - value: 10+
+    label: years of Hyperloop pods, tunnelling machines and rovers
+
+rover:
+  title: One rover, four missions
+  text: >-
+    Each May, teams from around the world bring the rovers they built to the Utah desert. Over
+    several days the rover is driven, and sometimes drives itself, through missions modelled on
+    the work a rover would do beside astronauts on Mars.
+  image: photos/rover-hills.jpg
+  alt: The rover in the striped hills near the Mars Desert Research Station
+
+missions:
+  - name: Science
+    text: Collect soil samples and test them on board for signs of life.
+    image: photos/science-box.jpg
+    alt: The rover's sealed science instrument box
+  - name: Equipment Servicing
+    text: Use the robotic arm to operate controls on a mock lander, as an astronaut would.
+    image: photos/servicing-arm.jpg
+    alt: The rover's arm reaching into the mock lander
+  - name: Autonomous Navigation
+    text: Find a series of targets across open desert with no driver at the controls.
+    image: photos/autonav-solo.jpg
+    alt: The rover alone in the desert during the autonomy mission
+  - name: Delivery
+    text: Locate objects across rough terrain and carry them where they are needed.
+    image: photos/delivery-pickup.jpg
+    alt: The rover's arm picking up a case
+
+gallery:
+  title: URC 2026 in Utah
+  photos:
+    - { image: photos/team-mdrs.jpg, alt: The travel team with the rover at the Mars Desert Research Station sign, wide: true }
+    - { image: photos/canyon-climb.jpg, alt: The rover climbing a rocky slope between canyon walls }
+    - { image: photos/science-astronaut.jpg, alt: The rover beside a person in a spacesuit at a science site }
+    - { image: photos/drone-on-rover.jpg, alt: The team's drone above the rover at the research station }
+    - { image: photos/team-at-rover.jpg, alt: Team members gathered around the rover between missions }
+    - { image: photos/servicing-lander.jpg, alt: The arm working at the mock lander's panel }
+    - { image: photos/autonav-hills.jpg, alt: The rover crossing open desert, wide: true }
+
+join:
+  title: Every major. Every experience level.
+  text: >-
+    We welcome all majors and experience levels. Mechanical, electrical, software, science and
+    business work all go into the rover, and no rover experience is needed to start.
+  image: photos/interest-crowd.jpg
+  alt: A packed UMD Loop interest meeting in the IDEA Factory
+
+sponsors:
+  title: Built with the help of our sponsors
+  text: >-
+    Sponsors fund the parts, testing and travel behind each rover, or donate equipment and
+    services directly.
+  image: photos/northrop-detail.jpg
+  alt: A Northrop Grumman sticker on the rover's body

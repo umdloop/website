@@ -6,24 +6,28 @@ description: >-
 email: umdloop@gmail.com
 
 nav:
-  - { label: Home, href: / }
+  - { label: Rover, href: /rover/ }
+  - { label: Team, href: /team/ }
   - { label: History, href: /history/ }
   - { label: Workspaces, href: /workspaces/ }
-  - { label: Team Structure, href: /team-structure/ }
-  - { label: URC, href: /urc/ }
-  - { label: Interest Form, href: /interest-form/ }
+  - { label: Contact, href: /contact/ }
+join: { label: Join the team, href: /join/ }
 
 footer:
   columns:
-    - title: Join Us
+    - title: The team
       links:
-        - { label: Learn More, href: /interest-form/ }
-    - title: Contact Us
+        - { label: The rover, href: /rover/ }
+        - { label: Members, href: /team/ }
+        - { label: History, href: /history/ }
+        - { label: Workspaces, href: /workspaces/ }
+    - title: Get involved
       links:
-        - { label: About Us, href: /history/ }
-        - { label: Contact, href: /contact-us/ }
-        - { label: Sponsor, href: /contact-us/#sponsor }
-  copyright: ©{year} by UMD Loop. All rights reserved.
+        - { label: Join the team, href: /join/ }
+        - { label: Sponsor us, href: /contact/#sponsor }
+        - { label: Donate, href: "https://giving.umd.edu/campaigns/bespoke?kwodcpreselect=KDC-EN23710&kwodcfilter=KDC-EN23710" }
+        - { label: Contact, href: /contact/ }
+  copyright: ©{year} UMD Loop, University of Maryland, College Park.
 
 social:
   instagram: https://www.instagram.com/umdloop/

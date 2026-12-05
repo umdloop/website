@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { subteams, team, image } from '../../lib/content';
+
+export function getStaticPaths() {
+  return subteams.map((s) => ({ params: { subteam: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const others = team.featured_subteams.filter((slug) => slug !== s.slug).map((slug) => subteams.find((t) => t.slug === slug)!);
+---
+<Base title={`${s.name} subteam`} description={s.description} image={s.cover ? image(s.cover) : undefined}>
+  <section class="head dark">
+    <div class="wrap grid">
+      <div>
+        <a class="back" href="/team/">← The team</a>
+        <span class="eyebrow">Subteam</span>
+        <h1>{s.name}</h1>
+        <p class="lead">{s.description}</p>
+      </div>
+      {s.cover && <Image src={image(s.cover)} alt="" widths={[500, 800, 1100]} sizes="(max-width: 900px) 100vw, 40vw" class="cover" />}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="members-title">Members</h2>
+      <div class="members">
+        {s.members.map((m) => <PersonCard person={m} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted more">
+    <div class="wrap">
+      <h2>Other subteams</h2>
+      <ul>
+        {others.map((o) => <li><a href={`/team/${o.slug}/`}>{o.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { padding: calc(var(--header-h) + clamp(40px, 6vw, 80px)) 0 clamp(48px, 6vw, 80px); }
+  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .back { display: inline-block; color: var(--on-dark-muted); text-decoration: none; margin-bottom: 28px; font-size: 15px; }
+  .back:hover { color: #fff; }
+  h1 { margin-bottom: 24px; }
+  .head .lead { max-width: 60ch; }
+  :global(.cover) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .members-title { font-size: clamp(32px, 4vw, 48px); margin-bottom: 36px; }
+  .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 40px 24px; }
+  .more h2 { font-size: 32px; margin-bottom: 20px; }
+  .more ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .more a {
+    display: block; padding: 10px 18px; border: 1px solid var(--ink); border-radius: var(--radius); text-decoration: none;
+    font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .more a:hover { background: var(--ink); color: var(--sand); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .members { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; } }
+</style>

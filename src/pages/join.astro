@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Form from '../components/Form.astro';
+import { home, team, subteams, image } from '../lib/content';
+
+const shown = team.featured_subteams.map((s) => subteams.find((t) => t.slug === s)!);
+const firstSentence = (s: string) => s.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? s;
+---
+<Base title="Join" description="Join UMD Loop. All majors and experience levels are welcome." overlay image={image(home.join.image)}>
+  <Hero src={home.join.image} alt={home.join.alt} size="medium" position="50% 40%">
+    <span class="eyebrow light">Join UMD Loop</span>
+    <h1>{home.join.title}</h1>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="form-card">
+        <h2>Interest form</h2>
+        <p class="note">{home.join.text}</p>
+        <Form form="interest" />
+      </div>
+      <aside>
+        <h2 class="aside-h">Where you could fit</h2>
+        <ul>
+          {shown.map((s) => (
+            <li>
+              <a href={`/team/${s.slug}/`}>
+                <h3>{s.name}</h3>
+                <p>{firstSentence(s.description)}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .light { color: #ff8796; }
+  h1 { max-width: 13ch; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .form-card { background: #fff; border-radius: 8px; padding: clamp(24px, 4vw, 44px); box-shadow: 0 20px 60px -30px rgba(29, 16, 13, 0.35); }
+  .form-card h2 { font-size: 40px; }
+  .note { color: var(--muted); margin: 12px 0 28px; }
+  .form-card :global(.form) { width: 100%; margin: 0; }
+  .aside-h { font-size: 32px; margin-bottom: 16px; }
+  aside ul { list-style: none; padding: 0; }
+  aside a { display: block; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  aside a:hover h3 { color: var(--red); }
+  aside h3 { font-size: 22px; }
+  aside p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+</style>

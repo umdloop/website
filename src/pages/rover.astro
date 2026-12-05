@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Button from '../components/Button.astro';
+import { rover, home, subteams, image } from '../lib/content';
+
+const subteamName = (slug: string) => subteams.find((s) => s.slug === slug)?.name ?? slug;
+---
+<Base title="The Rover" description="How UMD Loop's Mars rover is built, and the University Rover Challenge missions it competes in." overlay image={image(rover.hero)}>
+  <Hero src={rover.hero} alt={rover.hero_alt} size="medium" position="50% 60%">
+    <span class="eyebrow light">The rover</span>
+    <h1>Built for a desert that stands in for Mars</h1>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap intro">
+      <div>
+        <span class="eyebrow">What is URC?</span>
+        <h2>The University Rover Challenge</h2>
+      </div>
+      <div class="intro-text">
+        <p class="lead">{rover.intro}</p>
+        <p class="lead">{home.rover.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Competition missions</span>
+        <h2>What the rover has to do</h2>
+      </div>
+      <ol class="missions">
+        {home.missions.map((m, i) => (
+          <li>
+            <span class="num">0{i + 1}</span>
+            <div>
+              <h3>{m.name}</h3>
+              <p>{m.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Inside the rover</span>
+        <h2>Six systems, built by students</h2>
+      </div>
+      <div class="systems">
+        {rover.systems.map((s, i) => (
+          <article class:list={['system', { flip: i % 2 === 1 }]}>
+            <Image src={image(s.image)} alt={s.alt} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 55vw" />
+            <div class="text">
+              <span class="eyebrow">0{i + 1}</span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <a class="text-link" href={`/team/${s.subteam}/`}>The {subteamName(s.subteam)} subteam →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap video">
+      <div class="section-head">
+        <span class="eyebrow">Watch</span>
+        <h2>{rover.video.title}</h2>
+        <p class="lead">{rover.video.text}</p>
+      </div>
+      <div class="frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${rover.video.youtube_id}`}
+          title={`UMD Loop ${rover.video.title}`}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap cta-inner">
+      <h2>Want to work on the next one?</h2>
+      <div class="btn-row">
+        <Button href="/join/">Join the team</Button>
+        <Button href="/team/" variant="ghost">Meet the team</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .light { color: #ff8796; }
+  h1 { max-width: 13ch; }
+  .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); }
+  .intro-text { display: grid; gap: 20px; }
+  .missions { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
+  .missions li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .missions .num { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; color: var(--red); }
+  .missions p { color: var(--muted); margin-top: 8px; }
+  .systems { display: grid; gap: clamp(56px, 8vw, 104px); }
+  .system { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .system :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+  .flip :global(img) { order: 2; }
+  .system .text { display: grid; gap: 14px; justify-items: start; }
+  .system h3 { font-size: clamp(30px, 3.4vw, 44px); }
+  .system p { color: var(--muted); font-size: 18px; }
+  .video .section-head { margin-bottom: 40px; }
+  .frame { aspect-ratio: 16 / 9; width: 100%; max-width: 1000px; }
+  iframe { width: 100%; height: 100%; border: 0; border-radius: var(--radius); }
+  .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .cta h2 { max-width: 14ch; }
+  @media (max-width: 900px) {
+    .intro, .system { grid-template-columns: 1fr; }
+    .flip :global(img) { order: 0; }
+    .missions { grid-template-columns: 1fr; }
+  }
+</style>

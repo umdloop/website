@@ -5,55 +5,42 @@ import Button from '../components/Button.astro';
 import { workspaces, image } from '../lib/content';
 ---
 <Base title="Workspaces" description="Where UMD Loop builds: the E.A. Fernandez IDEA Factory and the Institute for Physical Science and Technology.">
-  <h1 class="title">Workspaces</h1>
+  <section class="page-hero dark">
+    <div class="wrap">
+      <span class="eyebrow">Workspaces</span>
+      <h1>Where the rover gets built</h1>
+    </div>
+  </section>
   {workspaces.map((w, i) => (
-    <section class:list={['space', { flip: i % 2 === 1 }]}>
-      <div class="pics">
-        <Image src={image(w.images[0])} alt={w.name} widths={[674, 1348]} sizes="(max-width: 750px) 100vw, 674px" class="big" />
-        {w.images[1] && <Image src={image(w.images[1])} alt="" widths={[428, 856]} sizes="(max-width: 750px) 70vw, 428px" class="small" />}
-      </div>
-      <div class="text">
-        <h2>{w.name}</h2>
-        <p>{w.description}</p>
-        <Button href={w.link} chevron={false} class="red">Learn More</Button>
+    <section class:list={['section', { tinted: i % 2 === 1 }]}>
+      <div class:list={['wrap', 'space', { flip: i % 2 === 1 }]}>
+        <div class="pics">
+          <Image src={image(w.images[0])} alt={w.name} widths={[700, 1100, 1400]} sizes="(max-width: 900px) 100vw, 55vw" class="big" />
+          {w.images[1] && <Image src={image(w.images[1])} alt="" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 25vw" class="small" />}
+        </div>
+        <div class="text">
+          <span class="eyebrow">0{i + 1}</span>
+          <h2>{w.name}</h2>
+          <p class="lead">{w.description}</p>
+          <Button href={w.link} variant="ghost">Learn more</Button>
+        </div>
       </div>
     </section>
   ))}
 </Base>
 
 <style>
-  .title { font-size: clamp(40px, 6vw, 56px); font-weight: 650; text-align: center; padding: 80px 20px 64px; line-height: 1.2; }
-  .space {
-    width: min(1320px, 100% - 40px); margin: 0 auto 30px; background: #eed9d1;
-    display: grid; grid-template-columns: 674fr 520fr; gap: 0; padding: 76px 70px 30px; position: relative;
-  }
-  .space:last-of-type { margin-bottom: 26px; }
-  .pics { position: relative; }
-  .pics :global(.big) { width: 100%; aspect-ratio: 674 / 486; object-fit: cover; }
-  .pics :global(.small) { position: relative; width: 63.5%; aspect-ratio: 428 / 307; object-fit: cover; margin: -25px 0 0 54.5%; }
-  .text { padding: 0 0 0 16px; margin-top: -50px; }
-  h2 {
-    display: inline-block; background: #e8c3b9; box-shadow: 6px 6px 0 #e1b1a5;
-    font-size: clamp(36px, 4.4vw, 62px); font-weight: 600; line-height: 1.22; padding: 6px 12px; margin-bottom: 36px;
-  }
-  .text p { font-size: 18px; line-height: 1.4; max-width: 350px; margin: 0 0 18px 40px; }
-  .text :global(.button) { margin-left: 140px; }
-  .text :global(.red) { background: var(--red); color: var(--cream); border-color: var(--red); min-width: 142px; }
-  .text :global(.red:hover) { background: var(--maroon); border-color: var(--maroon); }
-
-  .flip { grid-template-columns: 520fr 556fr; padding-top: 20px; }
-  .flip .pics { order: 2; margin-top: 70px; }
-  .flip .pics :global(.big) { aspect-ratio: 555 / 416; }
-  .flip .pics :global(.small) { width: 77%; margin: -20px 0 0 -55%; }
-  .flip .text { margin-top: 0; padding-left: 70px; }
-
+  .page-hero h1 { max-width: 12ch; }
+  .space { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .flip .pics { order: 2; }
+  .pics { position: relative; padding-bottom: 18%; }
+  .pics :global(.big) { width: 86%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .pics :global(.small) { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 6px solid var(--sand); }
+  .flip .pics :global(.small) { border-color: var(--sand-2); }
+  .text { display: grid; gap: 20px; justify-items: start; }
+  .text h2 { font-size: clamp(36px, 4.4vw, 56px); }
   @media (max-width: 900px) {
-    .space, .flip { grid-template-columns: 1fr; padding: 24px 20px 32px; }
-    .pics, .flip .pics { order: 0; padding-bottom: 0; margin: 0; }
-    .pics :global(.small), .flip .pics :global(.small) { width: 70%; margin: -40px 0 0 auto; }
-    .text, .flip .text { margin: 24px 0 0; padding: 0; text-align: center; }
-    .text p { margin: 0 auto 20px; }
-    .text :global(.button) { margin: 0; }
-    h2 { margin-bottom: 24px; }
+    .space { grid-template-columns: 1fr; }
+    .flip .pics { order: 0; }
   }
 </style>
