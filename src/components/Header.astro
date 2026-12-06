@@ -13,8 +13,8 @@ const isCurrent = (href: string) => path.startsWith(href);
   <div class="bar wrap">
     <a href="/" class="logo" aria-label="UMD Loop home">
       {morphLogo
-        ? <Image src={logo} alt="UMD Loop" width={190} widths={[400, 800, 1600, 2400]} sizes="(max-width: 900px) 60vw, 720px" format="png" loading="eager" />
-        : <Image src={logo} alt="UMD Loop" width={190} widths={[190, 380, 570]} sizes="190px" format="png" loading="eager" />}
+        ? <Image src={logo} alt="UMD Loop" width={194} widths={[400, 800, 1600, 2400]} sizes="(max-width: 900px) 60vw, 720px" format="png" loading="eager" />
+        : <Image src={logo} alt="UMD Loop" width={194} widths={[190, 380, 570]} sizes="190px" format="png" loading="eager" />}
     </a>
     <nav class="links" aria-label="Site">
       <ul>
@@ -120,10 +120,10 @@ const isCurrent = (href: string) => path.startsWith(href);
   .logo { flex: none; display: block; transform-origin: 0 0; }
   /* The logo keeps a header-sized slot while its image grows past it, so the
      big hero logo never pushes the menu aside. */
-  .morph .logo { position: relative; z-index: 2; width: 190px; aspect-ratio: 2400 / 376; }
+  .morph .logo { position: relative; z-index: 2; width: 194px; aspect-ratio: 2400 / 392; }
   .morph .logo :global(img) { position: absolute; left: 0; top: 0; max-width: none; }
   .morph-pending .logo { opacity: 0; }
-  .logo :global(img) { width: 190px; height: auto; }
+  .logo :global(img) { width: 194px; height: auto; }
   .links { display: flex; align-items: center; gap: 28px; }
   .links ul { list-style: none; padding: 0; display: flex; gap: 28px; }
   .links ul a {
