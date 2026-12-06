@@ -20,7 +20,7 @@ rover:
   alt: The rover in the striped hills near the Mars Desert Research Station
 
 missions:
-  - name: Science
+  - name: Astrobiology
     text: Collect soil samples and test them on board for signs of life.
     image: photos/science-box.jpg
     alt: The rover's sealed science instrument box
@@ -28,7 +28,7 @@ missions:
     text: Use the robotic arm to operate controls on a mock lander, as an astronaut would.
     image: photos/servicing-arm.jpg
     alt: The rover's arm reaching into the mock lander
-  - name: Autonomous Navigation
+  - name: Autonomy
     text: Find a series of targets across open desert with no driver at the controls.
     image: photos/autonav-solo.jpg
     alt: The rover alone in the desert during the autonomy mission
