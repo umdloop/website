@@ -1,42 +1,37 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Pages
 
+# main deploys to www.umdloop.com; any other branch gets its own preview
+# address (shown in the run's summary) without touching the live site.
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: true
 
+env:
+  PROJECT: umdloop-website
+
 jobs:
-  build:
+  deploy:
     # Only the team's copy deploys; forks and personal copies just skip.
     if: github.repository_owner == 'umdloop'
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version-file: .node-version
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      # Creates the Pages project the first time; later runs find it exists.
+      - run: npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
+      - run: npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT" --branch "$GITHUB_REF_NAME" --commit-hash "$GITHUB_SHA"

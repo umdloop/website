@@ -1,6 +1,6 @@
 # umdloop.com
 
-The UMD Loop team website. It is a static site built with [Astro](https://astro.build) and hosted on GitHub Pages.
+The UMD Loop team website. It is a static site built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
 
 ## Editing the site
 
@@ -59,4 +59,4 @@ Pages are in `src/pages/`, shared pieces in `src/components/`, and `src/lib/cont
 
 ## Hosting and the domain
 
-Pushing to `main` builds and deploys the site through `.github/workflows/deploy.yml`. How the domain points here is in [docs/launch.md](docs/launch.md).
+Pushing to `main` builds the site and deploys it to Cloudflare Pages through `.github/workflows/deploy.yml`; other branches get a preview address. Old Wix addresses get a permanent redirect from the `_redirects` file the build writes. How the domain points here is in [docs/launch.md](docs/launch.md).
