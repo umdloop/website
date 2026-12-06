@@ -33,10 +33,12 @@ members:
   photo: people/braxton-victor.jpg
 - name: Kelly Ho
   major: Electrical Engineering
+  graduation: "2030"
   linkedin: https://www.linkedin.com/in/kelly-ho-392b83434/
   photo: people/kelly-ho.jpg
 - name: William Engbrecht
   major: Mechanical Engineering and Applied Mathematics
+  graduation: Spring 2029
   linkedin: https://www.linkedin.com/in/williamengbrecht/
   photo: people/william-engbrecht.jpg
 - name: Ethan Choi

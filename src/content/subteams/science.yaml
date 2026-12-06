@@ -43,25 +43,31 @@ members:
   photo: people/isabelle-rivera.jpg
 - name: Chanel Hutchison
   major: Psychology
+  graduation: "2027"
   linkedin: https://www.linkedin.com/in/chanel-hutchison-400b46172/
   photo: people/chanel-hutchison.jpg
 - name: Christin Enoch
   major: Bioengineering
+  graduation: June 2030
   linkedin: https://www.linkedin.com/in/christin-enoch-093793344/
   photo: people/christin-enoch.jpg
 - name: Mikhail Maslennikov
   major: Bioengineering
+  graduation: "2028"
   linkedin: https://www.linkedin.com/in/mikhail-maslennikovov/
   photo: people/mikhail-maslennikov.jpg
 - name: Owen Fleming
   major: Mechanical Engineering
+  graduation: "2029"
   linkedin: https://www.linkedin.com/in/owen-fleming-76b707389/
   photo: people/owen-fleming.jpg
 - name: Ronald Lazo-Salvador
   major: Mechanical Engineering
+  graduation: May 2029
   linkedin: https://www.linkedin.com/in/ronald-lazo-salvador/
   photo: people/ronald-lazo-salvador.jpg
 - name: Sebastian Lim
   major: Chemical Engineering
+  graduation: "2030"
   linkedin: https://www.linkedin.com/in/sebastian-lim-224981436/
   photo: people/sebastian-lim.jpg
