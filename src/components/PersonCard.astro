@@ -20,7 +20,7 @@ const details = [person.major, person.graduation && `Class of ${person.graduatio
     <h3>
       {person.name}{lead && <span class="visually-hidden"> (subteam lead)</span>}
       {person.linkedin && (
-        <a class="li" href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} on LinkedIn`}><Icon name="linkedin-badge" /></a>
+        <a class="li" href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} on LinkedIn`}><Icon name="linkedin" /></a>
       )}
     </h3>
     {details.length > 0 && <p class="details">{details.join(' · ')}</p>}
@@ -52,7 +52,7 @@ const details = [person.major, person.graduation && `Class of ${person.graduatio
   .bio summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--red); width: fit-content; }
   .bio p { margin-top: 8px; color: var(--muted); }
   h3 { display: flex; align-items: baseline; gap: 8px; }
-  .li { flex: none; display: inline-flex; color: var(--ink); border-radius: 3px; transform: translateY(3px); transition: color 0.15s; }
+  .li { flex: none; display: inline-flex; color: var(--ink); border-radius: 3px; transform: translateY(2px); transition: color 0.15s; }
   .li:hover { color: #0a66c2; }
-  .li :global(svg) { width: 22px; height: 22px; fill: currentColor; }
+  .li :global(svg) { width: 20px; height: 20px; fill: currentColor; }
 </style>
