@@ -4,7 +4,7 @@ import Button from '../components/Button.astro';
 import Form from '../components/Form.astro';
 import Icon from '../components/Icon.astro';
 import SponsorLogo from '../components/SponsorLogo.astro';
-import { contact, site, sponsors, sponsorLevels } from '../lib/content';
+import { contact, site, sponsors } from '../lib/content';
 
 const escape = (s: string) => s.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]!);
 const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
@@ -45,12 +45,6 @@ const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
       </div>
       <div class="sponsor-text">
         {paragraphs.map((p) => <p set:html={p} />)}
-        <table class="levels">
-          <caption>Sponsorship levels</caption>
-          <tbody>
-            {sponsorLevels.map((l) => <tr><th scope="row">{l.amount}</th><td>{l.benefit}</td></tr>)}
-          </tbody>
-        </table>
         <div class="btn-row" id="donate">
           <Button href={`mailto:${site.email}?subject=Sponsoring%20UMD%20Loop`}>Email about sponsoring</Button>
           <Button href={site.donate} variant="ghost">Donate</Button>
@@ -85,9 +79,6 @@ const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
   .logos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
   .logos li { background: #fff; border-radius: var(--radius); display: grid; place-items: center; padding: 28px 20px; min-height: 120px; }
   .logos :global(.sponsor-logo) { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
-  .levels { border-collapse: collapse; width: 100%; margin: 8px 0 4px; color: var(--ink); }
-  .levels caption { text-align: left; font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
-  .levels th, .levels td { text-align: left; padding: 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
-  .levels th { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--red); width: 96px; }
+
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 </style>
