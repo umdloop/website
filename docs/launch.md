@@ -8,14 +8,11 @@ umdloop.com is registered through Wix (renewal date 28 June 2027), and Wix also 
 - Note when the Wix plan renews. The plan must stay active until step 3 is done: a free Wix site cannot use a custom domain.
 - Set up the forms (docs/forms.md) and check both work on the GitHub Pages address.
 
-## 2. Turn on GitHub Pages
+## 2. GitHub Pages
 
-This needs an owner of the umdloop GitHub organization. On a free organization plan, the repository must be public.
+The site lives in the public repository `umdloop/website-urc4` (public is required for Pages on the free organization plan). Its Settings > Pages has Source set to GitHub Actions and the custom domain set to `www.umdloop.com`, so every push to `main` deploys there. Until the DNS below points at GitHub, the domain check in those settings fails; that is expected.
 
-1. Name the repository `umdloop.github.io` (create it in the organization, or transfer this one there and rename it). GitHub serves a repository with that exact name at https://umdloop.github.io/, at the root, which is what the site expects. Under any other name it would be served from a subfolder and its links would break until the custom domain is set.
-2. In the repository, open Settings > Pages and set Source to GitHub Actions. The next push deploys to https://umdloop.github.io/, where the team can review it before launch.
-3. In the organization's Settings > Pages, verify `umdloop.com`. That stops anyone else from pointing their GitHub site at the team's domain.
-4. In the repository's Settings > Pages, set the custom domain to `www.umdloop.com`.
+One step needs an owner of the umdloop GitHub organization: in the organization's Settings > Pages, verify `umdloop.com`. That stops anyone else from pointing their GitHub site at the team's domain.
 
 ## 3. Point the domain at GitHub
 
