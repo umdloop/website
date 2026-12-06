@@ -47,7 +47,7 @@ const heroPhoto = 'photos/team-urc-banner.jpg';
           </div>
         </div>
         <div class="members">
-          {s.members.map((m) => <PersonCard person={m} />)}
+          {s.members.map((m) => <PersonCard person={m} leadLabel={s.members.filter((x) => x.lead).length > 1 ? 'Leads' : 'Lead'} />)}
         </div>
       </div>
     </section>

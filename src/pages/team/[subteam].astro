@@ -27,7 +27,7 @@ const others = team.featured_subteams.filter((slug) => slug !== s.slug).map((slu
     <div class="wrap">
       <h2 class="members-title">Members</h2>
       <div class="members">
-        {s.members.map((m) => <PersonCard person={m} />)}
+        {s.members.map((m) => <PersonCard person={m} leadLabel={s.members.filter((x) => x.lead).length > 1 ? 'Leads' : 'Lead'} />)}
       </div>
     </div>
   </section>
