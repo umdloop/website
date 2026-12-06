@@ -3,10 +3,10 @@
 sponsors:
 - name: Department of Aerospace Engineering
   logo: sponsors/umd-aerospace-engineering.svg
-  dark: true   # a white logo, shown on a dark tile
+  wide: true   # a long horizontal lockup, given a double-width tile
 - name: Department of Mechanical Engineering
   logo: sponsors/umd-mechanical-engineering.svg
-  dark: true
+  wide: true
 - name: Northrop Grumman
   logo: sponsors/northrop-grumman.png
 - name: Boeing

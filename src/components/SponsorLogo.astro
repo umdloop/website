@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { image } from '../lib/content';
-interface Props { sponsor: { name: string; note?: string; logo?: string; dark?: boolean } }
+interface Props { sponsor: { name: string; note?: string; logo?: string; dark?: boolean; wide?: boolean } }
 const { sponsor } = Astro.props;
 ---
 {sponsor.logo
   ? (sponsor.dark
       ? <span class="dark-chip"><img src={image(sponsor.logo).src} alt={sponsor.name} class="sponsor-logo" /></span>
-      : <Image src={image(sponsor.logo)} alt={sponsor.name} height={60} widths={[260, 520]} sizes="220px" class="sponsor-logo" />)
+      : <Image src={image(sponsor.logo)} alt={sponsor.name} height={60} widths={[260, 520]} sizes="220px" class:list={['sponsor-logo', { wide: sponsor.wide }]} />)
   : <span class="sponsor-name"><span class="n">{sponsor.name}</span>{sponsor.note && <span class="note">{sponsor.note}</span>}</span>}
 
 <style>

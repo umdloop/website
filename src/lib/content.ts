@@ -120,7 +120,7 @@ export const workspaces = load('workspaces.yaml', z.object({
 })).workspaces;
 
 const sponsorFile = load('sponsors.yaml', z.object({
-  sponsors: z.array(z.object({ name: z.string(), note: z.string().optional(), logo: imagePath.optional(), dark: z.boolean().optional(), url: z.string().url().optional() })),
+  sponsors: z.array(z.object({ name: z.string(), note: z.string().optional(), logo: imagePath.optional(), dark: z.boolean().optional(), wide: z.boolean().optional(), url: z.string().url().optional() })),
 }));
 export const sponsors = sponsorFile.sponsors;
 
