@@ -1,6 +1,6 @@
 # umdloop.com
 
-The UMD Loop team website. It is a static site built with [Astro](https://astro.build) and hosted on GitHub Pages, so it costs nothing beyond the domain.
+The UMD Loop team website. It is a static site built with [Astro](https://astro.build) and hosted on GitHub Pages.
 
 ## Editing the site
 
@@ -12,7 +12,7 @@ Almost everything you would change lives in YAML files in `src/content/`. Edit t
 | The executive board | `src/content/team.yaml` |
 | Which subteams appear on the Team, Home and Join pages | `featured_subteams` in `src/content/team.yaml` |
 | A competition, or add a new one | `src/content/competitions/<competition>.yaml` |
-| Home page text, stats, missions and photos | `src/content/home.yaml` |
+| Home page text, missions and photos | `src/content/home.yaml` |
 | The Rover page: systems and video | `src/content/rover.yaml` |
 | Workspaces | `src/content/workspaces.yaml` |
 | Sponsor logos | `src/content/sponsors.yaml` |
@@ -35,7 +35,7 @@ Photos go in `src/assets/` and are referred to by their path inside that folder,
      photo: people/jane-doe.jpg
    ```
 
-   `lead: true` adds a "Lead" tag to their photo; `role:` replaces it with a title such as "Business Lead". Everything except `name` and `photo` is optional.
+   `lead: true` outlines their photo in red and labels the subteam's first lead "Lead" ("Leads" when there are several); `role:` shows a title such as "Business Lead" above their name instead. Only `name` is required: someone without a `photo` gets the team mascot until a headshot is added.
 
 If a file has a mistake, such as a misspelt photo name, the build fails and the error names the file and the field. The live site keeps the last version that built until it is fixed.
 
