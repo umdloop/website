@@ -79,6 +79,11 @@ const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
   .logos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
   .logos li { background: #fff; border-radius: var(--radius); display: grid; place-items: center; padding: 28px 20px; min-height: 120px; }
   .logos :global(.sponsor-logo) { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
+  /* The UMD department lockups are wide white logos: give them a double-width black tile. */
+  .logos li:has(:global(.dark-chip)) { grid-column: span 2; background: #000; padding: 20px 28px; }
+  .logos :global(.dark-chip) { padding: 0; background: none; }
+  .logos :global(.dark-chip img) { max-height: 70px; }
+  @media (max-width: 560px) { .logos li:has(:global(.dark-chip)) { grid-column: 1 / -1; } }
 
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 </style>

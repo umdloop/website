@@ -1,14 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import { image } from '../lib/content';
-interface Props { sponsor: { name: string; note?: string; logo?: string } }
+interface Props { sponsor: { name: string; note?: string; logo?: string; dark?: boolean } }
 const { sponsor } = Astro.props;
 ---
 {sponsor.logo
-  ? <Image src={image(sponsor.logo)} alt={sponsor.name} height={60} widths={[260, 520]} sizes="220px" class="sponsor-logo" />
+  ? (sponsor.dark
+      ? <span class="dark-chip"><img src={image(sponsor.logo).src} alt={sponsor.name} class="sponsor-logo" /></span>
+      : <Image src={image(sponsor.logo)} alt={sponsor.name} height={60} widths={[260, 520]} sizes="220px" class="sponsor-logo" />)
   : <span class="sponsor-name"><span class="n">{sponsor.name}</span>{sponsor.note && <span class="note">{sponsor.note}</span>}</span>}
 
 <style>
+  .dark-chip { display: grid; place-items: center; background: #000; border-radius: var(--radius); padding: 12px 14px; width: 100%; }
+  .dark-chip img { width: 100%; height: auto; max-height: 48px; object-fit: contain; filter: none !important; opacity: 1 !important; }
   .sponsor-name { display: grid; gap: 2px; text-align: center; line-height: 1.15; }
   .n { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); }
   .note { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }

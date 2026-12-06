@@ -2,9 +2,11 @@
 # shows its name in a tile until a logo is added in src/assets/sponsors/.
 sponsors:
 - name: Department of Aerospace Engineering
-  note: University of Maryland
+  logo: sponsors/umd-aerospace-engineering.svg
+  dark: true   # a white logo, shown on a dark tile
 - name: Department of Mechanical Engineering
-  note: University of Maryland
+  logo: sponsors/umd-mechanical-engineering.svg
+  dark: true
 - name: Northrop Grumman
   logo: sponsors/northrop-grumman.png
 - name: Boeing

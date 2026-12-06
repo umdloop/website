@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 import type { ImageMetadata } from 'astro';
 
 const files = import.meta.glob('/src/content/**/*.yaml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const images = import.meta.glob('/src/assets/**/*.{jpg,jpeg,png,webp,avif}', { import: 'default', eager: true }) as Record<string, ImageMetadata>;
+const images = import.meta.glob('/src/assets/**/*.{jpg,jpeg,png,webp,avif,svg}', { import: 'default', eager: true }) as Record<string, ImageMetadata>;
 
 /** An image path in the YAML is relative to src/assets, e.g. `people/jane-doe.jpg`. */
 const imagePath = z.string().refine((p) => `/src/assets/${p}` in images, {
@@ -120,7 +120,7 @@ export const workspaces = load('workspaces.yaml', z.object({
 })).workspaces;
 
 const sponsorFile = load('sponsors.yaml', z.object({
-  sponsors: z.array(z.object({ name: z.string(), note: z.string().optional(), logo: imagePath.optional(), url: z.string().url().optional() })),
+  sponsors: z.array(z.object({ name: z.string(), note: z.string().optional(), logo: imagePath.optional(), dark: z.boolean().optional(), url: z.string().url().optional() })),
 }));
 export const sponsors = sponsorFile.sponsors;
 
