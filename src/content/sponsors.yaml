@@ -3,13 +3,18 @@
 sponsors:
 - name: Department of Aerospace Engineering
   logo: sponsors/umd-aerospace-engineering.svg
+  url: https://aero.umd.edu/
   wide: true   # a long horizontal lockup, given a double-width tile
 - name: Department of Mechanical Engineering
   logo: sponsors/umd-mechanical-engineering.svg
+  url: https://me.umd.edu/
   wide: true
 - name: Northrop Grumman
   logo: sponsors/northrop-grumman.png
+  url: https://www.northropgrumman.com/
 - name: Boeing
   logo: sponsors/boeing.png
+  url: https://www.boeing.com/
 - name: Mission Technologies
+  url: https://www.hii.com/mission-technologies   # assumed to be HII's division; unconfirmed
 
