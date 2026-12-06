@@ -32,6 +32,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Until the Cloudflare secrets are added (docs/launch.md step 2), runs
+      # just check that the site builds.
       # Creates the Pages project the first time; later runs find it exists.
-      - run: npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
-      - run: npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT" --branch "$GITHUB_REF_NAME" --commit-hash "$GITHUB_SHA"
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4 pages project create "$PROJECT" --production-branch main || true
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT" --branch "$GITHUB_REF_NAME" --commit-hash "$GITHUB_SHA"
