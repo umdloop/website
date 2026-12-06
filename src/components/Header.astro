@@ -3,15 +3,18 @@ import { Image } from 'astro:assets';
 import { site } from '../lib/content';
 import logo from '../assets/brand/logo-white.png';
 
-interface Props { overlay?: boolean }
-const { overlay = false } = Astro.props;
+interface Props { overlay?: boolean; morphLogo?: boolean }
+const { overlay = false, morphLogo = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (href: string) => path.startsWith(href);
 ---
-<header class:list={['site-header', { overlay }]} data-header>
+<header class:list={['site-header', { overlay, morph: morphLogo, 'morph-pending': morphLogo }]} data-header>
+  {morphLogo && <noscript><style>.morph-pending .logo { opacity: 1 !important; }</style></noscript>}
   <div class="bar wrap">
     <a href="/" class="logo" aria-label="UMD Loop home">
-      <Image src={logo} alt="UMD Loop" width={168} widths={[168, 336]} sizes="168px" loading="eager" />
+      {morphLogo
+        ? <Image src={logo} alt="UMD Loop" width={168} widths={[400, 800, 1100]} sizes="(max-width: 900px) 60vw, 720px" loading="eager" />
+        : <Image src={logo} alt="UMD Loop" width={168} widths={[168, 336]} sizes="168px" loading="eager" />}
     </a>
     <nav class="links" aria-label="Site">
       <ul>
@@ -38,9 +41,48 @@ const isCurrent = (href: string) => path.startsWith(href);
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  const logo = header.querySelector<HTMLElement>('.logo')!;
+  const slot = header.classList.contains('morph') ? document.querySelector<HTMLElement>('[data-logo-slot]') : null;
+
+  // On the home page the logo starts large in the hero (where the empty
+  // [data-logo-slot] box is) and shrinks into its place in the header as the
+  // page scrolls. The header turns solid once the logo has docked.
+  let end = { x: 0, y: 0, w: 1 };
+  let start = { x: 0, y: 0, w: 1 };
+  let progress = 1;
+  const measure = () => {
+    if (!slot) return;
+    logo.style.transform = '';
+    const e = logo.getBoundingClientRect();
+    const s = slot.getBoundingClientRect();
+    end = { x: e.left, y: e.top, w: e.width };
+    start = { x: s.left, y: s.top + window.scrollY, w: s.width };
+  };
+  const place = () => {
+    if (!slot) return;
+    const distance = Math.max(start.y - end.y, window.innerHeight * 0.45, 1);
+    progress = Math.min(1, Math.max(0, window.scrollY / distance));
+    const t = 1 - (1 - progress) ** 2;
+    const x = start.x + (end.x - start.x) * t;
+    const y = start.y + (end.y - start.y) * t;
+    const w = start.w + (end.w - start.w) * t;
+    header.style.setProperty('--fill', String(Math.min(1, progress * 1.4)));
+    // Extend the bar under the logo while it is taller than the bar.
+    const bottom = y + (logo.offsetHeight * w) / end.w + 14;
+    header.style.paddingBottom = progress >= 1 ? '' : `${Math.max(0, bottom - header.querySelector<HTMLElement>('.bar')!.offsetHeight)}px`;
+    logo.style.transform = progress >= 1 || header.classList.contains('menu-open')
+      ? '' : `translate(${x - end.x}px, ${y - end.y}px) scale(${w / end.w})`;
+    header.classList.remove('morph-pending');
+  };
+  const onScroll = () => {
+    place();
+    header.classList.toggle('scrolled', slot ? progress >= 1 : window.scrollY > 24);
+  };
+  measure();
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { measure(); onScroll(); });
+  window.addEventListener('load', () => { measure(); onScroll(); });
 
   const button = header.querySelector<HTMLButtonElement>('.menu-button')!;
   const menu = header.querySelector<HTMLElement>('#mobile-menu')!;
@@ -49,6 +91,7 @@ const isCurrent = (href: string) => path.startsWith(href);
     button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.hidden = !open;
     header.classList.toggle('menu-open', open);
+    onScroll();
     document.body.style.overflow = open ? 'hidden' : '';
   };
   button.addEventListener('click', () => setOpen(menu.hidden));
@@ -62,9 +105,14 @@ const isCurrent = (href: string) => path.startsWith(href);
     transition: background-color 0.25s, box-shadow 0.25s;
   }
   .site-header.overlay:not(.scrolled):not(.menu-open) { background: linear-gradient(rgba(10, 2, 1, 0.55), rgba(10, 2, 1, 0)); }
+  /* Home: the bar fills in as the big logo shrinks, so text never slides under a bare logo. */
+  .site-header.morph:not(.scrolled):not(.menu-open) {
+    background: linear-gradient(rgba(23, 4, 3, var(--fill, 0)), rgba(23, 4, 3, var(--fill, 0))), linear-gradient(rgba(10, 2, 1, 0.55), rgba(10, 2, 1, 0));
+  }
   .site-header.scrolled { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08); }
   .bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .logo { flex: none; display: block; }
+  .logo { flex: none; display: block; transform-origin: 0 0; will-change: transform; }
+  .morph-pending .logo { opacity: 0; }
   .logo :global(img) { width: 168px; height: auto; }
   .links { display: flex; align-items: center; gap: 28px; }
   .links ul { list-style: none; padding: 0; display: flex; gap: 28px; }

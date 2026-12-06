@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Form from '../components/Form.astro';
 import Icon from '../components/Icon.astro';
-import { contact, site, sponsors, image } from '../lib/content';
+import SponsorLogo from '../components/SponsorLogo.astro';
+import { contact, site, sponsors, sponsorLevels } from '../lib/content';
 
 const escape = (s: string) => s.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]!);
 const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
@@ -45,6 +45,12 @@ const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
       </div>
       <div class="sponsor-text">
         {paragraphs.map((p) => <p set:html={p} />)}
+        <table class="levels">
+          <caption>Sponsorship levels</caption>
+          <tbody>
+            {sponsorLevels.map((l) => <tr><th scope="row">{l.amount}</th><td>{l.benefit}</td></tr>)}
+          </tbody>
+        </table>
         <div class="btn-row" id="donate">
           <Button href={`mailto:${site.email}?subject=Sponsoring%20UMD%20Loop`}>Email about sponsoring</Button>
           <Button href={site.donate} variant="ghost">Donate</Button>
@@ -54,7 +60,7 @@ const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
     <div class="wrap">
       <h3 class="logos-title">Current sponsors</h3>
       <ul class="logos">
-        {sponsors.map((s) => <li><Image src={image(s.logo)} alt={s.name} height={60} widths={[260, 520]} sizes="220px" /></li>)}
+        {sponsors.map((s) => <li><SponsorLogo sponsor={s} /></li>)}
       </ul>
     </div>
   </section>
@@ -73,12 +79,15 @@ const paragraphs = contact.sponsor_text.split(/\n\s*\n/).map((p) =>
   .social a:hover { color: var(--red); }
   .social :global(svg) { width: 20px; height: 20px; fill: currentColor; }
   .sponsor-text { display: grid; gap: 18px; color: var(--muted); }
-  .sponsor-text :global(a) { color: var(--red); font-weight: 600; }
+  .sponsor-text p :global(a) { color: var(--red); font-weight: 600; }
   .sponsor-text .btn-row { margin-top: 12px; }
   .logos-title { margin: clamp(56px, 7vw, 88px) 0 28px; font-size: 22px; }
   .logos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
   .logos li { background: #fff; border-radius: var(--radius); display: grid; place-items: center; padding: 28px 20px; min-height: 120px; }
-  .logos :global(img) { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
-  .logos li:nth-child(3) :global(img) { height: 72px; }
+  .logos :global(.sponsor-logo) { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
+  .levels { border-collapse: collapse; width: 100%; margin: 8px 0 4px; color: var(--ink); }
+  .levels caption { text-align: left; font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .levels th, .levels td { text-align: left; padding: 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .levels th { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--red); width: 96px; }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 </style>

@@ -11,21 +11,21 @@ const details = [person.major, person.graduation && `Class of ${person.graduatio
 <article class="person">
   <div class="photo">
     <Image src={image(person.photo)} alt="" width={320} height={320} widths={[240, 320, 480, 640]} sizes="(max-width: 600px) 45vw, 240px" />
-    {tag && <span class="tag">{tag}</span>}
   </div>
   <div class="text">
-    <h3>{person.name}</h3>
+    {tag && <p class="role">{tag}</p>}
+    <h3>
+      {person.name}
+      {person.linkedin && (
+        <a class="li" href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} on LinkedIn`}><Icon name="linkedin" /></a>
+      )}
+    </h3>
     {details.length > 0 && <p class="details">{details.join(' · ')}</p>}
     {person.bio && (
       <details class="bio">
         <summary>Read bio</summary>
         <p>{person.bio}</p>
       </details>
-    )}
-    {person.linkedin && (
-      <a class="li" href={person.linkedin} target="_blank" rel="noopener">
-        <Icon name="linkedin" /><span class="visually-hidden">{person.name} on </span>LinkedIn
-      </a>
     )}
   </div>
 </article>
@@ -35,18 +35,20 @@ const details = [person.major, person.graduation && `Class of ${person.graduatio
   .photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius); background: var(--sand-2); }
   .photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
   .person:hover .photo :global(img) { transform: scale(1.03); }
-  .tag {
-    position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 2px;
-    background: var(--red); color: #fff;
-    font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+  .role {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.2;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--red);
   }
+  .role::before { content: ''; flex: none; width: 14px; height: 2px; background: currentColor; }
   h3 { font-size: 22px; }
-  .text { display: grid; gap: 6px; align-content: start; }
+  .text { display: grid; gap: 4px; align-content: start; }
   .details { font-size: 14px; color: var(--muted); line-height: 1.45; }
   .bio { font-size: 15px; line-height: 1.6; margin-top: 4px; }
   .bio summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--red); width: fit-content; }
   .bio p { margin-top: 8px; color: var(--muted); }
-  .li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; margin-top: 2px; width: fit-content; }
-  .li:hover { color: var(--red); }
+  h3 { display: flex; align-items: baseline; gap: 8px; }
+  .li { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; color: var(--muted); transform: translateY(2px); }
+  .li:hover { color: #fff; background: #0a66c2; }
   .li :global(svg) { width: 15px; height: 15px; fill: currentColor; }
 </style>

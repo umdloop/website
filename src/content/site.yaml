@@ -17,14 +17,14 @@ footer:
   columns:
     - title: The team
       links:
-        - { label: The rover, href: /rover/ }
+        - { label: The Rover, href: /rover/ }
         - { label: Members, href: /team/ }
         - { label: History, href: /history/ }
         - { label: Workspaces, href: /workspaces/ }
     - title: Get involved
       links:
-        - { label: Join the team, href: /join/ }
-        - { label: Sponsor us, href: /contact/#sponsor }
+        - { label: Join the Team, href: /join/ }
+        - { label: Sponsor Us, href: /contact/#sponsor }
         - { label: Donate, href: "https://giving.umd.edu/campaigns/bespoke?kwodcpreselect=KDC-EN23710&kwodcfilter=KDC-EN23710" }
         - { label: Contact, href: /contact/ }
   copyright: ©{year} UMD Loop, University of Maryland, College Park.

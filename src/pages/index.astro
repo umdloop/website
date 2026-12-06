@@ -4,12 +4,14 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Button from '../components/Button.astro';
 import Gallery from '../components/PhotoGrid.astro';
+import SponsorLogo from '../components/SponsorLogo.astro';
 import { home, sponsors, subteams, team, image } from '../lib/content';
 
 const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug === s)!);
 ---
-<Base overlay image={image(home.hero.image)}>
-  <Hero src={home.hero.image} tall={home.hero.image_tall} alt={home.hero.alt} position="50% 70%">
+<Base overlay morphLogo image={image(home.hero.image)}>
+  <Hero src={home.hero.image} tall={home.hero.image_tall} alt={home.hero.alt} position="50% 70%" brighten>
+    <div class="logo-slot" data-logo-slot aria-hidden="true"></div>
     <span class="eyebrow light">{home.hero.eyebrow}</span>
     <h1>{home.hero.title}</h1>
     <p class="hero-text">{home.hero.text}</p>
@@ -94,7 +96,7 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
           <p class="lead">{home.sponsors.text}</p>
         </div>
         <ul class="logos">
-          {sponsors.map((s) => <li><Image src={image(s.logo)} alt={s.name} height={56} widths={[240, 480]} sizes="200px" /></li>)}
+          {sponsors.map((s) => <li><SponsorLogo sponsor={s} /></li>)}
         </ul>
         <div class="btn-row">
           <Button href="/contact/#sponsor">Become a sponsor</Button>
@@ -107,6 +109,7 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
 
 <style>
   .light { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+  .logo-slot { width: clamp(260px, 52vw, 720px); aspect-ratio: 275 / 60; margin-bottom: clamp(28px, 4vw, 48px); }
   .hero-text { font-size: clamp(18px, 1.8vw, 22px); max-width: 46ch; margin: 24px 0 32px; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
   h1 { max-width: 10ch; }
 
@@ -141,8 +144,8 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
   .reverse { grid-template-columns: 0.8fr 1.2fr; }
   :global(.sponsor-photo) { aspect-ratio: 4 / 5; object-fit: cover; }
   .logos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; margin: 8px 0 36px; }
-  .logos :global(img) { height: 36px; width: auto; max-width: 190px; object-fit: contain; filter: grayscale(1); opacity: 0.8; }
-  .logos li:nth-child(3) :global(img) { height: 62px; }
+  .logos :global(.sponsor-logo) { height: 34px; width: auto; max-width: 190px; object-fit: contain; filter: grayscale(1); opacity: 0.8; }
+  .logos li { max-width: 220px; }
 
   @media (max-width: 1000px) {
     .missions { grid-template-columns: repeat(2, 1fr); }

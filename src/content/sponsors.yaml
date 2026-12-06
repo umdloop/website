@@ -1,15 +1,20 @@
+# Current sponsors, largest contribution first. A sponsor without a logo file
+# shows its name in a tile until a logo is added in src/assets/sponsors/.
 sponsors:
+- name: Department of Aerospace Engineering
+  note: University of Maryland
+- name: Department of Mechanical Engineering
+  note: University of Maryland
 - name: Northrop Grumman
   logo: sponsors/northrop-grumman.png
 - name: Boeing
   logo: sponsors/boeing.png
-- name: L3Harris
-  logo: sponsors/l3harris.png
-- name: Leidos
-  logo: sponsors/leidos.png
-- name: A. James Clark School of Engineering
-  logo: sponsors/a-james-clark-school-of-engineering.png
-- name: College of Computer, Mathematical, and Natural Sciences
-  logo: sponsors/college-of-computer-mathematical-and-natural-sciences.png
-- name: TerrapinWorks
-  logo: sponsors/terrapinworks.png
+- name: Mission Technologies
+
+# What each level of support includes, shown on the Contact page.
+levels:
+- { amount: "$500", benefit: Logo on the team website }
+- { amount: "$1,000", benefit: Recognition on the team's Instagram }
+- { amount: "$1,000", benefit: Small logo on team merchandise }
+- { amount: "$2,500", benefit: Small logo on the rover's livery }
+- { amount: "$10,000", benefit: "Primary sponsor on the website, merchandise and livery" }

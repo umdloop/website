@@ -1,6 +1,6 @@
 # Home page. Photos are in src/assets/photos/.
 hero:
-  eyebrow: University of Maryland · UMD Loop
+  eyebrow: University of Maryland
   title: We build Mars rovers.
   text: >-
     UMD Loop is a student team that designs, builds and drives a Mars rover in the University

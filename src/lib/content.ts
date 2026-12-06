@@ -119,9 +119,12 @@ export const workspaces = load('workspaces.yaml', z.object({
   })),
 })).workspaces;
 
-export const sponsors = load('sponsors.yaml', z.object({
-  sponsors: z.array(z.object({ name: z.string(), logo: imagePath, url: z.string().url().optional() })),
-})).sponsors;
+const sponsorFile = load('sponsors.yaml', z.object({
+  sponsors: z.array(z.object({ name: z.string(), note: z.string().optional(), logo: imagePath.optional(), url: z.string().url().optional() })),
+  levels: z.array(z.object({ amount: z.string(), benefit: z.string() })),
+}));
+export const sponsors = sponsorFile.sponsors;
+export const sponsorLevels = sponsorFile.levels;
 
 export const rover = load('rover.yaml', z.object({
   intro: z.string(),

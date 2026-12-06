@@ -10,9 +10,11 @@ interface Props {
   description?: string;
   /** The page opens with a full-bleed photo: the header starts transparent over it. */
   overlay?: boolean;
+  /** A large logo in the hero shrinks into the header as the page scrolls. */
+  morphLogo?: boolean;
   image?: ImageMetadata;
 }
-const { title, description = site.description, overlay = false, image } = Astro.props;
+const { title, description = site.description, overlay = false, morphLogo = false, image } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | University of Maryland Mars Rover Team`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL((image ?? logo).src, Astro.site);
@@ -37,7 +39,7 @@ const ogImage = new URL((image ?? logo).src, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <Header overlay={overlay} />
+    <Header overlay={overlay} morphLogo={morphLogo} />
     <main id="main">
       <slot />
     </main>
