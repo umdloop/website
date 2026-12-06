@@ -73,7 +73,7 @@ const person = z.object({
   major: z.string().optional(),
   graduation: z.string().optional(),
   linkedin: z.string().url().optional(),
-  photo: imagePath,
+  photo: imagePath.optional(),
   lead: z.boolean().optional(),
 });
 export type Person = z.infer<typeof person>;

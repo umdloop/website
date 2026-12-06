@@ -9,11 +9,15 @@ const { person, label } = Astro.props;
 // subteam lead without a title is marked by a red border on their photo.
 const tag = person.role ?? label;
 const lead = person.lead && !tag;
+// Members without a headshot yet show their initials on a sand tile.
+const initials = person.name.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
 const details = [person.major, person.graduation && `Class of ${person.graduation.replace(/^\w+ /, '')}`].filter(Boolean);
 ---
 <article class="person">
   <div class:list={['photo', { lead }]}>
-    <Image src={image(person.photo)} alt="" width={320} height={320} widths={[240, 320, 480, 640]} sizes="(max-width: 600px) 45vw, 240px" />
+    {person.photo
+      ? <Image src={image(person.photo)} alt="" width={320} height={320} widths={[240, 320, 480, 640]} sizes="(max-width: 600px) 45vw, 240px" />
+      : <span class="initials" aria-hidden="true">{initials}</span>}
   </div>
   <div class="text">
     {tag && <p class="role">{tag}</p>}
@@ -38,6 +42,11 @@ const details = [person.major, person.graduation && `Class of ${person.graduatio
   .photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius); background: var(--sand-2); }
   .photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
   .photo.lead::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--red); border-radius: inherit; pointer-events: none; }
+  .initials {
+    position: absolute; inset: 0; display: grid; place-items: center; background: rgba(29, 16, 13, 0.07);
+    font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: 0.04em; color: rgba(29, 16, 13, 0.3);
+  }
   .person:hover .photo :global(img) { transform: scale(1.03); }
   .role {
     display: flex; align-items: center; gap: 8px;
