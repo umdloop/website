@@ -9,6 +9,10 @@ sponsors:
   logo: sponsors/umd-mechanical-engineering.svg
   url: https://me.umd.edu/
   wide: true
+- name: College of Computer, Mathematical, and Natural Sciences
+  logo: sponsors/umd-cmns.png
+  url: https://cmns.umd.edu/
+  wide: true
 - name: Northrop Grumman
   logo: sponsors/northrop-grumman.png
   url: https://www.northropgrumman.com/
