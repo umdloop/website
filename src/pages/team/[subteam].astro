@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PersonCard from '../../components/PersonCard.astro';
+import { leadTag } from '../../lib/lead';
 import { subteams, team, image } from '../../lib/content';
 
 export function getStaticPaths() {
@@ -27,7 +28,7 @@ const others = team.featured_subteams.filter((slug) => slug !== s.slug).map((slu
     <div class="wrap">
       <h2 class="members-title">Members</h2>
       <div class="members">
-        {s.members.map((m) => <PersonCard person={m} leadLabel={s.members.filter((x) => x.lead).length > 1 ? 'Leads' : 'Lead'} />)}
+        {s.members.map((m) => <PersonCard person={m} leadTag={leadTag(s.members, m)} />)}
       </div>
     </div>
   </section>

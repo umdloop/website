@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import PersonCard from '../../components/PersonCard.astro';
+import { leadTag } from '../../lib/lead';
 import { team, subteams, image } from '../../lib/content';
 
 const shown = team.featured_subteams.map((s) => subteams.find((t) => t.slug === s)!);
@@ -47,7 +48,7 @@ const heroPhoto = 'photos/team-urc-banner.jpg';
           </div>
         </div>
         <div class="members">
-          {s.members.map((m) => <PersonCard person={m} leadLabel={s.members.filter((x) => x.lead).length > 1 ? 'Leads' : 'Lead'} />)}
+          {s.members.map((m) => <PersonCard person={m} leadTag={leadTag(s.members, m)} />)}
         </div>
       </div>
     </section>

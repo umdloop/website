@@ -4,8 +4,8 @@ import Icon from './Icon.astro';
 import placeholder from '../assets/brand/member-placeholder.png';
 import { image, type Person } from '../lib/content';
 
-interface Props { person: Person & { bio?: string }; label?: string; leadLabel?: string }
-const { person, label, leadLabel = 'Lead' } = Astro.props;
+interface Props { person: Person & { bio?: string }; label?: string; leadTag?: string }
+const { person, label, leadTag } = Astro.props;
 // Titles (executives, "Business Lead") show as red text above the name; a
 // subteam lead without a title is marked by a red border on their photo.
 const tag = person.role ?? label;
@@ -14,11 +14,13 @@ const lead = person.lead && !tag;
 const details = [person.major, person.graduation && `Class of ${person.graduation.replace(/^\w+ /, '')}`].filter(Boolean);
 ---
 <article class="person">
-  <div class:list={['photo', { lead }]}>
-    {person.photo
-      ? <Image src={image(person.photo)} alt="" width={320} height={320} widths={[240, 320, 480, 640]} sizes="(max-width: 600px) 45vw, 240px" />
-      : <Image class="placeholder" src={placeholder} alt="" width={320} height={320} />}
-    {lead && <span class="lead-tag" aria-hidden="true">{leadLabel}</span>}
+  <div class="frame">
+    {lead && leadTag && <span class="lead-tag" aria-hidden="true">{leadTag}</span>}
+    <div class:list={['photo', { lead }]}>
+      {person.photo
+        ? <Image src={image(person.photo)} alt="" width={320} height={320} widths={[240, 320, 480, 640]} sizes="(max-width: 600px) 45vw, 240px" />
+        : <Image class="placeholder" src={placeholder} alt="" width={320} height={320} />}
+    </div>
   </div>
   <div class="text">
     {tag && <p class="role">{tag}</p>}
@@ -43,11 +45,13 @@ const details = [person.major, person.graduation && `Class of ${person.graduatio
   .photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius); background: var(--sand-2); }
   .photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
   .photo.lead::after { content: ''; position: absolute; inset: 0; border: 4px solid var(--red); border-radius: inherit; pointer-events: none; }
+  .frame { position: relative; }
   .lead-tag {
-    position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 26px;
-    display: grid; place-items: center; background: var(--red); color: #fff;
+    position: absolute; top: 0; bottom: 0; right: 100%; margin-right: 6px;
+    display: flex; align-items: center; justify-content: center;
     writing-mode: vertical-rl; transform: rotate(180deg);
-    font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-family: var(--display); font-weight: 800; font-size: 14px; line-height: 1;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--red);
     pointer-events: none;
   }
   .photo :global(img.placeholder) { object-fit: contain; padding: 14%; background: #fff; }

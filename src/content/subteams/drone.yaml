@@ -33,9 +33,11 @@ members:
   photo: people/braxton-victor.jpg
 - name: Kelly Ho
   major: Electrical Engineering
+  linkedin: https://www.linkedin.com/in/kelly-ho-392b83434/
   photo: people/kelly-ho.jpg
 - name: William Engbrecht
   major: Mechanical Engineering and Applied Mathematics
+  linkedin: https://www.linkedin.com/in/williamengbrecht/
   photo: people/william-engbrecht.jpg
 - name: Ethan Choi
   major: Computer Engineering
