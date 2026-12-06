@@ -13,8 +13,8 @@ const isCurrent = (href: string) => path.startsWith(href);
   <div class="bar wrap">
     <a href="/" class="logo" aria-label="UMD Loop home">
       {morphLogo
-        ? <Image src={logo} alt="UMD Loop" width={168} widths={[400, 800, 1100]} sizes="(max-width: 900px) 60vw, 720px" loading="eager" />
-        : <Image src={logo} alt="UMD Loop" width={168} widths={[168, 336]} sizes="168px" loading="eager" />}
+        ? <Image src={logo} alt="UMD Loop" width={190} widths={[400, 800, 1600]} sizes="(max-width: 900px) 60vw, 720px" loading="eager" />
+        : <Image src={logo} alt="UMD Loop" width={190} widths={[190, 380, 570]} sizes="190px" loading="eager" />}
     </a>
     <nav class="links" aria-label="Site">
       <ul>
@@ -113,7 +113,7 @@ const isCurrent = (href: string) => path.startsWith(href);
   .bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .logo { flex: none; display: block; transform-origin: 0 0; will-change: transform; }
   .morph-pending .logo { opacity: 0; }
-  .logo :global(img) { width: 168px; height: auto; }
+  .logo :global(img) { width: 190px; height: auto; }
   .links { display: flex; align-items: center; gap: 28px; }
   .links ul { list-style: none; padding: 0; display: flex; gap: 28px; }
   .links ul a {
@@ -152,6 +152,6 @@ const isCurrent = (href: string) => path.startsWith(href);
   @media (max-width: 900px) {
     .links { display: none; }
     .menu-button { display: block; }
-    .logo :global(img) { width: 140px; }
+    .logo :global(img) { width: 156px; }
   }
 </style>
