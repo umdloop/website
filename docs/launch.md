@@ -10,7 +10,7 @@ umdloop.com is registered through Wix (renewal date 28 June 2027), and Wix also 
 
 ## 2. GitHub Pages
 
-The site lives in the public repository `umdloop/website-urc4` (public is required for Pages on the free organization plan). Its Settings > Pages has Source set to GitHub Actions and the custom domain set to `www.umdloop.com`, so every push to `main` deploys there. Until the DNS below points at GitHub, the domain check in those settings fails; that is expected.
+The site lives in the public repository `umdloop/website` (public is required for Pages on the free organization plan). Its Settings > Pages has Source set to GitHub Actions and the custom domain set to `www.umdloop.com`, so every push to `main` deploys there. Until the DNS below points at GitHub, the domain check in those settings fails; that is expected.
 
 One step needs an owner of the umdloop GitHub organization: in the organization's Settings > Pages, verify `umdloop.com`. That stops anyone else from pointing their GitHub site at the team's domain.
 
