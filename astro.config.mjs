@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-const subteams = ['drive', 'arm', 'science', 'software', 'electrical', 'drone', 'integration', 'navigation', 'business'];
+const subteams = ['drive', 'arm', 'science', 'software', 'electrical', 'drone'];
+// Pages the Wix site had for groups that are not subteams.
+const retired = ['integration', 'navigation', 'business', 'blank-1', 'base-station', 'copy-of-navigation', 'copy-of-home', 'blank'];
 
 export default defineConfig({
   site: 'https://www.umdloop.com',
@@ -13,8 +15,7 @@ export default defineConfig({
     '/urc': '/rover/',
     '/contact-us': '/contact/',
     '/interest-form': '/join/',
-    '/blank-1': '/team/base-station/',
-    '/base-station': '/team/base-station/',
+    ...Object.fromEntries(retired.map((s) => [`/${s}`, '/team/'])),
     ...Object.fromEntries(subteams.map((s) => [`/${s}`, `/team/${s}/`])),
     '/hyperloop-competition-1': '/history/hyperloop-competition-1/',
     '/hyperloop-competition-2': '/history/hyperloop-competition-2/',

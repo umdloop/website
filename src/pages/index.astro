@@ -19,14 +19,6 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
     </div>
   </Hero>
 
-  <section class="stats dark" aria-label="UMD Loop at a glance">
-    <ul class="wrap">
-      {home.stats.map((s) => (
-        <li><span class="value">{s.value}</span><span class="label">{s.label}</span></li>
-      ))}
-    </ul>
-  </section>
-
   <section class="section rover">
     <div class="wrap split">
       <div class="section-head">
@@ -118,10 +110,6 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
   .hero-text { font-size: clamp(18px, 1.8vw, 22px); max-width: 46ch; margin: 24px 0 32px; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
   h1 { max-width: 10ch; }
 
-  .stats ul { list-style: none; padding-block: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-  .stats li { display: grid; gap: 6px; padding-left: 20px; border-left: 2px solid var(--red); }
-  .value { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4vw, 52px); line-height: 1; text-transform: uppercase; }
-  .label { font-size: 15px; color: var(--on-dark-muted); line-height: 1.4; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
   .split .section-head { margin-bottom: 0; }
@@ -157,7 +145,6 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
   .logos li:nth-child(3) :global(img) { height: 62px; }
 
   @media (max-width: 1000px) {
-    .stats ul { grid-template-columns: repeat(2, 1fr); }
     .missions { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 900px) {
@@ -165,7 +152,6 @@ const featured = team.featured_subteams.map((s) => subteams.find((t) => t.slug =
     :global(.sponsor-photo) { aspect-ratio: 16 / 9; }
   }
   @media (max-width: 560px) {
-    .stats ul { grid-template-columns: 1fr; gap: 20px; }
     .missions { grid-template-columns: 1fr; }
     .missions :global(img) { aspect-ratio: 3 / 2; }
     .subteams { grid-template-columns: repeat(2, 1fr); gap: 10px; }

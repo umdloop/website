@@ -9,15 +9,6 @@ hero:
   image_tall: photos/hero-sunset-vertical.jpg
   alt: A team member watches the rover in the Utah desert at sunset
 
-stats:
-  - value: 4th
-    label: season in the University Rover Challenge
-  - value: "2026"
-    label: first invitation to the finals in Hanksville, Utah
-  - value: Record
-    label: high score for the Science Mission at URC 2026
-  - value: 10+
-    label: years of Hyperloop pods, tunnelling machines and rovers
 
 rover:
   title: One rover, four missions

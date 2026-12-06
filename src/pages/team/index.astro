@@ -54,6 +54,39 @@ const heroPhoto = 'photos/team-urc-banner.jpg';
   ))}
 </Base>
 
+<script>
+  // Highlight the pill for the section on screen, so the highlight follows
+  // scrolling instead of sticking to whichever pill was last tapped.
+  const pills = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.jump a')].map((a) => [a.hash.slice(1), a]),
+  );
+  const sections = [...pills.keys()].map((id) => document.getElementById(id)!).filter(Boolean);
+  const nav = document.querySelector<HTMLElement>('.jump ul')!;
+  let current = '';
+  const update = () => {
+    // A section counts as current once its top passes a third of the way down
+    // the screen; at the very bottom of the page the last section is current.
+    const line = window.innerHeight / 3;
+    let active = '';
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) active = s.id;
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections[sections.length - 1].id;
+    if (active === current) return;
+    current = active;
+    for (const [id, a] of pills) {
+      if (id === active) {
+        a.setAttribute('aria-current', 'true');
+        nav.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    }
+  };
+  for (const a of pills.values()) a.addEventListener('click', () => a.blur());
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+</script>
+
 <style>
   .light { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
   h1 { max-width: 12ch; }
@@ -64,7 +97,8 @@ const heroPhoto = 'photos/team-urc-banner.jpg';
     font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase;
     border: 1px solid var(--line);
   }
-  .jump a:hover { border-color: var(--ink); }
+  .jump a[aria-current='true'] { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+  @media (hover: hover) { .jump a:not([aria-current='true']):hover { border-color: var(--ink); } }
   .execs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px 24px; align-items: start; }
   @media (max-width: 1100px) { .execs { grid-template-columns: repeat(3, 1fr); } }
   .subteam-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 64px; align-items: end; margin-bottom: 40px; }

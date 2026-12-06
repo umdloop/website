@@ -60,7 +60,6 @@ const photo = z.object({ image: imagePath, alt: z.string(), wide: z.boolean().op
 
 export const home = load('home.yaml', z.object({
   hero: z.object({ eyebrow: z.string(), title: z.string(), text: z.string(), image: imagePath, image_tall: imagePath, alt: z.string() }),
-  stats: z.array(z.object({ value: z.string(), label: z.string() })),
   rover: z.object({ title: z.string(), text: z.string(), image: imagePath, alt: z.string() }),
   missions: z.array(z.object({ name: z.string(), text: z.string(), image: imagePath, alt: z.string() })),
   gallery: z.object({ title: z.string(), photos: z.array(photo) }),
@@ -116,7 +115,7 @@ export const workspaces = load('workspaces.yaml', z.object({
     name: z.string(),
     description: z.string(),
     link: z.string().url(),
-    images: z.array(imagePath).min(1).max(2),
+    images: z.array(imagePath).max(2).default([]),
   })),
 })).workspaces;
 

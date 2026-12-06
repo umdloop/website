@@ -13,11 +13,13 @@ import { workspaces, image } from '../lib/content';
   </section>
   {workspaces.map((w, i) => (
     <section class:list={['section', { tinted: i % 2 === 1 }]}>
-      <div class:list={['wrap', 'space', { flip: i % 2 === 1 }]}>
-        <div class="pics">
-          <Image src={image(w.images[0])} alt={w.name} widths={[700, 1100, 1400]} sizes="(max-width: 900px) 100vw, 55vw" class="big" />
-          {w.images[1] && <Image src={image(w.images[1])} alt="" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 25vw" class="small" />}
-        </div>
+      <div class:list={['wrap', 'space', { flip: i % 2 === 1, 'no-pics': w.images.length === 0 }]}>
+        {w.images.length > 0 && (
+          <div class="pics">
+            <Image src={image(w.images[0])} alt={w.name} widths={[700, 1100, 1400]} sizes="(max-width: 900px) 100vw, 55vw" class="big" />
+            {w.images[1] && <Image src={image(w.images[1])} alt="" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 25vw" class="small" />}
+          </div>
+        )}
         <div class="text">
           <span class="eyebrow">0{i + 1}</span>
           <h2>{w.name}</h2>
@@ -38,6 +40,8 @@ import { workspaces, image } from '../lib/content';
   .pics :global(.small) { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 6px solid var(--sand); }
   .flip .pics :global(.small) { border-color: var(--sand-2); }
   .text { display: grid; gap: 20px; justify-items: start; }
+  .no-pics { grid-template-columns: 1fr; }
+  .no-pics .text { max-width: 760px; }
   .text h2 { font-size: clamp(36px, 4.4vw, 56px); }
   @media (max-width: 900px) {
     .space { grid-template-columns: 1fr; }
