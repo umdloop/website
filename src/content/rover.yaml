@@ -1,7 +1,6 @@
 # The Rover page.
 intro: >-
-  The University Rover Challenge is a yearly international collegiate engineering robotics
-  competition that challenges skilled engineering teams to design, build, and implement a fully
+  The University Rover Challenge represents the pinnacle of international robotics competitions, challenging skilled engineering teams to design, build, and implement a fully
   functional Mars rover. URC challenges universities to design the next generation of Mars rovers
   to one day walk alongside astronauts and explore the Martian surface.
 hero: photos/rover-astronaut-hills.jpg
@@ -53,6 +52,6 @@ systems:
     alt: The team's drone in flight
 
 video:
-  title: System Acceptance Review 2026
+  title: System Acceptance Review (SAR) 2026
   text: The System Acceptance Review video the team submitted for URC 2026.
   youtube_id: NP9owMBR6V8

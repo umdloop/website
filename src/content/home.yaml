@@ -13,29 +13,29 @@ hero:
 rover:
   title: One rover, four missions
   text: >-
-    Each May, teams from around the world bring the rovers they built to the Utah desert. Over
-    several days the rover is driven, and sometimes drives itself, through missions modelled on
+    Each May, over 100 teams from around the world bring their rovers to the Utah desert. Over
+    several days, the rover operates through missions modelled on
     the work a rover would do beside astronauts on Mars.
   image: photos/rover-hills.jpg
-  alt: The rover in the striped hills near the Mars Desert Research Station
+  alt: UMD Loop's rover in the striped hills near the Mars Desert Research Station
 
 missions:
   - name: Astrobiology
-    text: Collect soil samples and test them on board for signs of life.
+    text: Collect multiple soil samples and test them on board for signs of life.
     image: photos/science-box.jpg
     alt: The rover's sealed science instrument box
   - name: Equipment Servicing
-    text: Use the robotic arm to operate controls on a mock lander, as an astronaut would.
+    text: Use the robotic arm to operate controls on a mock lander.
     image: photos/servicing-arm.jpg
     alt: The rover's arm reaching into the mock lander
   - name: Autonomy
-    text: Find a series of targets across open desert with no driver at the controls.
+    text: Find a series of targets across open desert with no driver at the controls... And play fetch.
     image: photos/autonav-solo.jpg
     alt: The rover alone in the desert during the autonomy mission
   - name: Delivery
-    text: Locate objects across rough terrain and carry them where they are needed.
+    text: Locate objects across rough terrain and deliver them to an astronaut over a kilometer away.
     image: photos/delivery-pickup.jpg
-    alt: The rover's arm picking up a case
+    alt: The rover's arm picking up a cuvette
 
 gallery:
   title: URC 2026 in Utah
@@ -52,9 +52,9 @@ join:
   title: Every major. Every experience level.
   text: >-
     We welcome all majors and experience levels. Mechanical, electrical, software, science and
-    business work all go into the rover, and no rover experience is needed to start.
+    business teams all go into the rover, and no experience is needed to start.
   image: photos/interest-crowd.jpg
-  alt: A packed UMD Loop interest meeting in the IDEA Factory
+  alt: A packed UMD Loop interest meeting in the A. James Clark Leidos Lab
 
 sponsors:
   title: Built with the help of our sponsors
@@ -62,4 +62,4 @@ sponsors:
     Sponsors fund the parts, testing and travel behind each rover, or donate equipment and
     services directly.
   image: photos/northrop-detail.jpg
-  alt: A Northrop Grumman sticker on the rover's body
+  alt: The rover's livery featuring the team's sponsors
