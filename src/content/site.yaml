@@ -39,4 +39,4 @@ donate: https://giving.umd.edu/campaigns/bespoke?kwodcpreselect=KDC-EN23710&kwod
 forms:
   # The Google Apps Script web app URL that stores submissions in the team's
   # Google Sheet. See docs/forms.md. Until it is set, forms say they cannot send.
-  endpoint: ""
+  endpoint: "https://script.google.com/macros/s/AKfycbwO5pcTSQ34z0NXmI0VZpIBGcHYYtvuPkhG6joYI0qGRFumdGz9HxhHoORVUCHd8f1O/exec"
